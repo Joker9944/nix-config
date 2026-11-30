@@ -8,23 +8,12 @@
 let
   cfg = config.mixins.desktopEnvironment.hyprland;
 
-  # UPGRADE(26.11): drop this and the module override below; release-26.05's `programs.vicinae`
-  # predates `enableFirefoxIntegration`.
-  homeManagerVicinae = builtins.fetchGit {
-    url = "https://github.com/nix-community/home-manager";
-    rev = "979bfee6e1a7996fc395270d54c9b59e88762494";
-    shallow = true;
-  };
-
   firefoxExtension."firefox@vicinae.com" = {
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/vicinae/latest.xpi";
     installation_mode = "force_installed";
   };
 in
 mkHyprlandModule {
-  disabledModules = [ "programs/vicinae" ];
-  imports = [ "${homeManagerVicinae}/modules/programs/vicinae" ];
-
   options.mixins.desktopEnvironment.hyprland.launcher.vicinae =
     let
       inherit (lib) mkEnableOption;

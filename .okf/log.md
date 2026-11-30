@@ -10,6 +10,7 @@ An index of bundle changes, not a narrative — one line per change, in the form
 - Release bump steps gain baseline closures, closure diff and pkgs-unstable sweep, plus bump traps — [workflows/release-upgrade](/workflows/release-upgrade.md)
 - Pre-commit checks extensionless Python by shebang — [workflows/formatting-and-cspell](/workflows/formatting-and-cspell.md)
 - Bundle declares OKF v0.3 — [index](/index.md)
+- Greeter Lua renders through home-manager's hyprland `lib.nix` — [architecture/hyprland-lua-config](/architecture/hyprland-lua-config.md)
 
 ## 2026-11-23
 

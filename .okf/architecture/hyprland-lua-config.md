@@ -5,7 +5,7 @@ description: The hyprland tree emits `hyprland.lua`, not `hyprland.conf`. Docume
 tags: [architecture, hyprland, home-manager, convention]
 generated:
   by: claude-code/claude-opus-5-5
-  at: 2026-11-22T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -17,6 +17,12 @@ verified:
 `wayland.windowManager.hyprland.configType = "lua"`, so home-manager writes
 `$XDG_CONFIG_HOME/hypr/hyprland.lua` instead of `hyprland.conf`. Every attribute under
 `settings` becomes an `hl.<name>(…)` call; list values emit one call per element.
+
+The greeter's `services.displayManager.regreet.hyprland.settings` renders through the same code:
+`modules/nixos/public/extension/regreet/hyprland.nix` imports home-manager's
+`modules/services/window-managers/hyprland/lib.nix` with a stub of the module's `config` and takes
+`luaConfig`'s text. That file is internal to home-manager, so an eval failure there after a bump
+means the stub lacks a key `luaConfig` now reads.
 
 This changes the shape of `settings` from the hyprlang form most wiki examples use:
 

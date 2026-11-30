@@ -1,4 +1,4 @@
-_:
+{ inputs, ... }:
 {
   lib,
   config,
@@ -55,22 +55,28 @@ _:
       cfg = config.services.displayManager.regreet;
       getHyprlandExe = lib.getExe' cfg.hyprland.package;
 
-      # UPGRADE(26.11): drop this local renderer; home-manager unstable exposes the
-      # Hyprland Lua generator as a lib function.
       toLua = lib.generators.toLua { };
-      renderArgs =
-        v: if lib.isAttrs v && v ? _args then lib.concatMapStringsSep ", " toLua v._args else toLua v;
-      toHlLua =
-        settings:
-        lib.concatStrings (
-          lib.mapAttrsToList (
-            name: value:
-            let
-              items = if builtins.isList value then value else [ value ];
-            in
-            lib.concatMapStrings (x: "hl.${name}(${renderArgs x})\n") items
-          ) settings
-        );
+
+      hyprlandLib = import "${inputs.home-manager}/modules/services/window-managers/hyprland/lib.nix" {
+        inherit lib pkgs;
+        config = {
+          package = null;
+          plugins = [ ];
+          importantPrefixes = [ ];
+          submaps = { };
+          extraLuaFiles = { };
+          systemd = {
+            enable = false;
+            variables = [ ];
+            extraCommands = [ ];
+          };
+          inherit (cfg.hyprland) settings;
+          extraConfig = ''
+            hl.on("hyprland.start", (function()
+            ${lib.concatMapStrings (c: "  hl.exec_cmd(${toLua c})\n") cfg.hyprland.execOnce}end))
+          '';
+        };
+      };
     in
     lib.mkIf (cfg.enable && cfg.compositor == "hyprland") {
       services.displayManager.regreet.hyprland.execOnce = [
@@ -81,10 +87,11 @@ _:
         let
           hyprlandConfig = pkgs.writeTextFile {
             name = "greetd-hyprland.lua";
-            text = toHlLua cfg.hyprland.settings + ''
-              hl.on("hyprland.start", (function()
-              ${lib.concatMapStrings (c: "  hl.exec_cmd(${toLua c})\n") cfg.hyprland.execOnce}end))
-            '';
+            text =
+              (hyprlandLib.luaConfig {
+                reloadConfig = "";
+                xdgConfigHome = "";
+              }).content.text;
           };
         in
         "${lib.getExe' pkgs.dbus "dbus-run-session"} ${getHyprlandExe "start-hyprland"} -- --config ${hyprlandConfig}";
