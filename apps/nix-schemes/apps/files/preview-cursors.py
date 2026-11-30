@@ -71,7 +71,7 @@ def main():
     with tempfile.TemporaryDirectory() as scratch:
         png = pathlib.Path(scratch) / "frame.png"
         for index, shape in enumerate(shapes):
-            frame = sorted(shape.glob("*.svg"))[0]
+            frame = min(shape.glob("*.svg"))
             subprocess.run(
                 [
                     "resvg",

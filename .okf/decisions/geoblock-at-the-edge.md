@@ -5,7 +5,7 @@ description: Public ingress is geo-filtered on wopr by an iptables rule matching
 tags: [decision, networking, ingress, firewall, geoblocking]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-22T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 ---
 
 # The rule
@@ -78,7 +78,8 @@ is a total outage and the only failure here that cannot recover on its own. Both
 before either is swapped, and the cache is replaced only after they are live. A failed refresh that
 still serves the cache exits 2, failing the unit visibly without a restart loop; the one fail-closed
 case, a cold start with nothing to serve, exits 1 and systemd retries. An unreadable cache is
-discarded as a cold start.
+discarded as a cold start. Only network, data, sanity-check and ipset errors are handled this way;
+anything else is a bug and crashes with a traceback, leaving the cache in place.
 
 # Related
 

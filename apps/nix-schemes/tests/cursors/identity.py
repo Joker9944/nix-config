@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Assert the vendored templates still render as the Breeze they were annotated
 from.
 

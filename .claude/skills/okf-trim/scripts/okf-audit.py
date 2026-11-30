@@ -71,8 +71,10 @@ BEHAVIORAL_PATTERNS = [
         "agent-workflow-rule",
     ),
     (
-        r"\bprefer (?:this|these|it) over\b"
-        r"|\bprefer .{0,30}\bover (?:reading|recall)",
+        (
+            r"\bprefer (?:this|these|it) over\b"
+            r"|\bprefer .{0,30}\bover (?:reading|recall)"
+        ),
         "tool-preference-rule",
     ),
     (
@@ -87,12 +89,12 @@ BEHAVIORAL_PATTERNS = [
 ]
 
 DENSITY_MARKERS = re.compile(
-    r"\d|\bbecause\b|\bso that\b|\botherwise\b|\bMiB\b|\bGiB\b|\bms\b", re.I
+    r"\d|\bbecause\b|\bso that\b|\botherwise\b|\bMiB\b|\bGiB\b|\bms\b", re.IGNORECASE
 )
 
 PATHISH = re.compile(r"`([^`\n]+)`")
 MD_LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
-FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 KNOWN_SUFFIXES = (
     ".nix",
     ".md",
@@ -135,10 +137,10 @@ def parse_frontmatter(text):
         found = re.search(rf"(?m)^{key}:\s*(.+?)\s*$", block)
         if found:
             data[key] = found.group(1).strip().strip("\"'")
-    found = re.search(r"(?m)^generated:.*?\bat:\s*(\S+)", block, re.S)
+    found = re.search(r"(?m)^generated:.*?\bat:\s*(\S+)", block, re.DOTALL)
     if found:
         data["generated_at"] = found.group(1).strip()
-    verified_block = re.search(r"(?m)^verified:(.*?)(?=^\w|\Z)", block, re.S)
+    verified_block = re.search(r"(?m)^verified:(.*?)(?=^\w|\Z)", block, re.DOTALL)
     if verified_block:
         data["verified_by"] = re.findall(r"by:\s*([^\s,}]+)", verified_block.group(1))
     return data, text[match.end() :]
@@ -152,7 +154,7 @@ def concept_files(bundle):
 
 
 def strip_code_blocks(text):
-    return re.sub(r"```.*?```", "", text, flags=re.S)
+    return re.sub(r"```.*?```", "", text, flags=re.DOTALL)
 
 
 def source_lines(text):
@@ -213,7 +215,7 @@ def scan_lines(bundle, patterns, flags=0):
 
 
 def section_narrative(bundle):
-    return scan_lines(bundle, NARRATIVE_PATTERNS, re.I)
+    return scan_lines(bundle, NARRATIVE_PATTERNS, re.IGNORECASE)
 
 
 def section_behavioral(bundle):
@@ -252,7 +254,7 @@ def section_duplicates(bundle, repo, threshold):
                         "b_text": blocks[j][1][:180],
                     }
                 )
-    return sorted(pairs, key=lambda p: -p["ratio"])
+    return sorted(pairs, key=lambda p: p["ratio"], reverse=True)
 
 
 def looks_like_path(token):
@@ -266,9 +268,7 @@ def looks_like_path(token):
         return False
     if "/" not in token:
         return token.endswith(KNOWN_SUFFIXES) and not token.startswith(".")
-    if token.count("/") == 1 and "." not in token:
-        return False
-    return True
+    return token.count("/") != 1 or "." in token
 
 
 def strip_anchor(token):
@@ -352,7 +352,7 @@ def section_churn(bundle, repo, tracked):
                 "commits": len([ln for ln in out.splitlines() if ln.strip()]),
             }
         )
-    return sorted(rows, key=lambda r: (r["commits"] is None, -(r["commits"] or 0)))
+    return sorted(rows, key=lambda r: (r["commits"] is None, -int(r["commits"] or 0)))
 
 
 def section_log(bundle):

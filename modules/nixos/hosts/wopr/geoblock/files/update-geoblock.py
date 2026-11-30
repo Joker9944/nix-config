@@ -35,6 +35,9 @@ FAMILIES = {4: "inet", 6: "inet6"}
 
 SERVED_STALE = 2
 
+DATA_ERRORS = (OSError, EOFError, ValueError, csv.Error)
+REFRESH_ERRORS = (*DATA_ERRORS, RuntimeError, subprocess.CalledProcessError)
+
 
 def months():
     """The current month, then the previous one.
@@ -143,7 +146,7 @@ def entries(sets):
     counts = {}
     for version, name in sets.items():
         listing = subprocess.run(
-            ["ipset", "list", "-t", name], capture_output=True, text=True
+            ["ipset", "list", "-t", name], capture_output=True, text=True, check=False
         ).stdout
         counts[version] = next(
             (
@@ -218,7 +221,7 @@ def main():
         ):
             try:
                 found = prefixes(data, countries)
-            except Exception as error:
+            except DATA_ERRORS as error:
                 print(f"discarding unreadable cache: {error}", file=sys.stderr)
                 cache.unlink()
                 cache = cached_month = None
@@ -237,7 +240,7 @@ def main():
         candidate = prefixes(data, countries)
         check(candidate, live, args.min_prefixes, args.max_elem)
         install(sets, args.max_elem, candidate)
-    except Exception as error:
+    except REFRESH_ERRORS as error:
         print(f"refresh failed: {error}", file=sys.stderr)
         return SERVED_STALE if cache else 1
     store(state, month, data)

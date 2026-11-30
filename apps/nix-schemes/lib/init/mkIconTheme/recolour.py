@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Point an icon theme's ColorScheme stylesheets at a scheme's colours.
 
 Icon packs written for Plasma carry a `<style>` element whose `.ColorScheme-*`
@@ -25,10 +24,10 @@ SYMBOLIC = ("-symbolic.svg", "-symbolic-ltr.svg", "-symbolic-rtl.svg")
 
 CLASS_TOKEN = re.compile(r"ColorScheme-[A-Za-z0-9_]+")
 # `<style>` cannot nest, so its span is unambiguous without parsing.
-STYLE_SPAN = re.compile(r"(<style\b[^>]*>)(.*?)(</style>)", re.S)
-CSS_RULE = re.compile(r"([^{}]*)\{([^{}]*)\}", re.S)
+STYLE_SPAN = re.compile(r"(<style\b[^>]*>)(.*?)(</style>)", re.DOTALL)
+CSS_RULE = re.compile(r"([^{}]*)\{([^{}]*)\}", re.DOTALL)
 COLOR_DECL = re.compile(r"(color\s*:\s*)([^;}]*)")
-SVG_OPEN = re.compile(r"<svg\b[^>]*?(/?)>", re.S)
+SVG_OPEN = re.compile(r"<svg\b[^>]*?(/?)>", re.DOTALL)
 PAINT_DECL = re.compile(r"(?:^|;)\s*(fill|stroke)\s*:\s*([^;]+)")
 
 
@@ -107,7 +106,8 @@ def recolour(path, colours, stats, classes):
         return False
     stats["literal-paint-wins"] += literal
 
-    source = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as handle:
+        source = handle.read()
     defined = set()
 
     def block(match):

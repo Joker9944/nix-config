@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Assert every paint in a compiled theme came through the slot table.
 
 The theme under test is built with all nine slots mapped to distinct pure reds,

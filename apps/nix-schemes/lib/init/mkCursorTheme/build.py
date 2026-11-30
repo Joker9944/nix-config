@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compile the vendored Breeze cursor templates into a theme in three formats.
 
 XCursor is pre-baked pixmaps, so a cursor theme cannot be recoloured the way an

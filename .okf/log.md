@@ -2,6 +2,12 @@
 
 An index of bundle changes, not a narrative — one line per change, in the form `CLAUDE.md` rule 3 sets.
 
+## 2026-11-30
+
+- regreet options live under `services.displayManager.regreet` — [architecture/module-layout](/architecture/module-layout.md), [reference/gtk-theming](/reference/gtk-theming.md)
+- krank-tree app removed; issue links are checked by hand — [workflows/track-upstream-blockers](/workflows/track-upstream-blockers.md)
+- update-geoblock handles only expected error classes; bugs crash — [decisions/geoblock-at-the-edge](/decisions/geoblock-at-the-edge.md)
+
 ## 2026-11-23
 
 - kube-apiserver trusts Kanidm OIDC (headlamp client) via structured authentication config — [hosts/nyx-cluster](/hosts/nyx-cluster.md)

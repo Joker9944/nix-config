@@ -6,7 +6,7 @@ resource: https://github.com/lassekongo83/adw-gtk3
 tags: [reference, gtk, qt, libadwaita, adw-gtk3, nix-schemes, theming]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-09-10T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 ---
 
 # Why the theme is mandatory
