@@ -2,6 +2,11 @@
 
 An index of bundle changes, not a narrative — one line per change, in the form `CLAUDE.md` rule 3 sets.
 
+## 2026-12-01
+
+- Crudini case-merge wrinkle stated without the removed vlc mixin — [decisions/desktop-files-at-build-time](/decisions/desktop-files-at-build-time.md)
+- New mixin files must be git-tracked before auto-discovery sees them — [workflows/add-mixin](/workflows/add-mixin.md)
+
 ## 2026-11-30
 
 - regreet options live under `services.displayManager.regreet` — [architecture/module-layout](/architecture/module-layout.md), [reference/gtk-theming](/reference/gtk-theming.md)

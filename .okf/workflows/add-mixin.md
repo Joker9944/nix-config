@@ -5,7 +5,7 @@ description: The 3-step process for adding either a home-manager or a NixOS mixi
 tags: [workflow, modules, home-manager, nixos]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-10-19T00:00:00Z
+  at: 2026-12-01T00:00:00Z
 ---
 
 # Trigger
@@ -31,7 +31,7 @@ If your mixin needs more than one nix file, or any non-nix files (patches, markd
 
 Options assigned here are looked up per tree: `hm-options` for `modules/home/`, `nixos-options` for `modules/nixos/` — both on `PATH` from the dev shell; surface and hallucination traps in `.claude/skills/{home-manager-options,nixos-options}/SKILL.md`, build in [architecture/packages](/architecture/packages.md).
 
-No manual registration is needed: the parent `default.nix` uses `mkDefaultModule` and picks up new files automatically (see [architecture/auto-discovery](/architecture/auto-discovery.md)).
+No manual registration is needed: the parent `default.nix` uses `mkDefaultModule` and picks up new files automatically (see [architecture/auto-discovery](/architecture/auto-discovery.md)) — once git tracks them; `git add -N` a new file before building ([install-nixos#gotchas](/workflows/install-nixos.md#gotchas)).
 
 ## 3. Enable it
 

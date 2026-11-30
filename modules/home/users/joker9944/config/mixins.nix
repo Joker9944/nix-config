@@ -20,6 +20,7 @@ _: {
       gnome-text-editor.enable = true;
       jetbrains-idea.enable = true;
       jupyter.enable = true;
+      libreoffice.enable = true;
       kitty.enable = true;
       librewolf.enable = true;
       loupe.enable = true;
@@ -36,7 +37,6 @@ _: {
       starship.enable = true;
       systemctl-tui.enable = true;
       telegram.enable = true;
-      vlc.enable = true;
       vscodium.enable = true;
       wiremix.enable = true;
       wxmaxima.enable = true;

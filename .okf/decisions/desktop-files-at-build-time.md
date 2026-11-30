@@ -5,7 +5,7 @@ description: Nothing reads a package's `share/applications` during evaluation; m
 tags: [decision, ifd, xdg, desktop-entry]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-09-04T00:00:00Z
+  at: 2026-12-01T00:00:00Z
 ---
 
 # The rule
@@ -37,6 +37,6 @@ Ordering cannot be expressed for both readers at once: `xdg-open` takes the *fir
 # Known wrinkle
 
 `crudini` matches keys case-insensitively and keeps the spelling of whichever entry wrote first, so
-vlc's `audio/AMR-WB` merges into the `audio/amr-wb` that umpv created a step earlier. The canonical
-name still resolves — `xdg-mime query default audio/AMR-WB` answers `vlc.desktop` out of
-`mimeinfo.cache`, which keeps the case — but its priority is no longer declared here.
+two apps declaring the same type in different case (`audio/AMR-WB`, `audio/amr-wb`) merge into one
+key. The canonical name still resolves out of `mimeinfo.cache`, which keeps the case, but the later
+app's priority is no longer declared here.

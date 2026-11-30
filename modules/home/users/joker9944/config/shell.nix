@@ -1,11 +1,7 @@
-_:
-{ pkgs, ... }:
-{
+_: {
+  programs.moor.enable = true;
+
   home = {
-    packages = [ pkgs.moor ];
-
-    sessionVariables.PAGER = "moor";
-
     shellAliases.less = "moor";
 
     shellAbbrs = {
