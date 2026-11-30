@@ -1,6 +1,7 @@
 { inputs, mkMixinModule, ... }:
 {
   lib,
+  pkgs,
   pkgs-unstable,
   config,
   ...
@@ -158,8 +159,8 @@ mkMixinModule "vscodium" {
 
           userSettings = {
             "python.languageServer" = "None";
-            "ty.path" = [ (lib.getExe pkgs-unstable.ty) ];
-            "ruff.path" = [ (lib.getExe pkgs-unstable.ruff) ];
+            "ty.path" = [ (lib.getExe pkgs.ty) ];
+            "ruff.path" = [ (lib.getExe pkgs.ruff) ];
             "[python]" = {
               "editor.defaultFormatter" = "charliermarsh.ruff";
             };
@@ -180,7 +181,7 @@ mkMixinModule "vscodium" {
 
           userSettings = {
             "haskell.serverExecutablePath" =
-              lib.getExe' pkgs-unstable.haskellPackages.haskell-language-server "haskell-language-server-wrapper";
+              lib.getExe' pkgs.haskellPackages.haskell-language-server "haskell-language-server-wrapper";
           };
         }
         {
@@ -191,10 +192,10 @@ mkMixinModule "vscodium" {
 
           userSettings = {
             "nix.enableLanguageServer" = true;
-            "nix.formatterPath" = lib.getExe pkgs-unstable.nixfmt;
-            "nix.serverPath" = lib.getExe pkgs-unstable.nil;
+            "nix.formatterPath" = lib.getExe pkgs.nixfmt;
+            "nix.serverPath" = lib.getExe pkgs.nil;
             "nix.serverSettings".nil = {
-              formatting.command = [ (lib.getExe pkgs-unstable.nixfmt) ];
+              formatting.command = [ (lib.getExe pkgs.nixfmt) ];
               nix = {
                 maxMemoryMB = 8192;
                 flake = {
@@ -259,7 +260,7 @@ mkMixinModule "vscodium" {
             ];
 
             userSettings = {
-              "quarto.path" = lib.getExe pkgs-unstable.quarto;
+              "quarto.path" = lib.getExe pkgs.quarto;
             };
           }
         ];
@@ -275,8 +276,9 @@ mkMixinModule "vscodium" {
             userSettings = {
               "vs-kubernetes" = {
                 "vs-kubernetes.crd-code-completion" = "enabled";
+                # unstable: stays within ±1 minor of the cluster's k3s, which moves independently
                 "vs-kubernetes.kubectl-path" = lib.getExe pkgs-unstable.kubectl;
-                "vs-kubernetes.helm-path" = lib.getExe pkgs-unstable.kubernetes-helm;
+                "vs-kubernetes.helm-path" = lib.getExe pkgs.kubernetes-helm;
               };
             };
           }
@@ -298,7 +300,7 @@ mkMixinModule "vscodium" {
             ];
 
             userSettings = {
-              "cue.cueCommand" = lib.getExe pkgs-unstable.cue;
+              "cue.cueCommand" = lib.getExe pkgs.cue;
             };
           }
         ];

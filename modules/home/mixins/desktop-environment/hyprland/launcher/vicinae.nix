@@ -2,7 +2,7 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -26,7 +26,7 @@ mkHyprlandModule {
     programs = {
       vicinae = {
         enable = true;
-        package = pkgs-unstable.vicinae;
+        package = pkgs.vicinae;
 
         systemd = {
           enable = true;

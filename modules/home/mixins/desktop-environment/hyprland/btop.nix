@@ -3,7 +3,7 @@
   lib,
   config,
   osConfig,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -15,9 +15,9 @@ mkHyprlandModule {
     enable = true;
     package =
       if lib.lists.elem "nvidia" osConfig.services.xserver.videoDrivers then
-        pkgs-unstable.btop-cuda
+        pkgs.btop-cuda
       else
-        pkgs-unstable.btop;
+        pkgs.btop;
   };
 
   wayland.windowManager.hyprland.settings = lib.mkMerge [

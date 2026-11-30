@@ -11,6 +11,9 @@ An index of bundle changes, not a narrative — one line per change, in the form
 - Pre-commit checks extensionless Python by shebang — [workflows/formatting-and-cspell](/workflows/formatting-and-cspell.md)
 - Bundle declares OKF v0.3 — [index](/index.md)
 - Greeter Lua renders through home-manager's hyprland `lib.nix` — [architecture/hyprland-lua-config](/architecture/hyprland-lua-config.md)
+- wopr's 9100 rule is bound to `wg0`; `mkAllowFrom` takes an input interface — [hosts/wopr](/hosts/wopr.md), [architecture/custom-lib](/architecture/custom-lib.md)
+- claude-code settings are mutable; the read-only settings.json trap is gone — [workflows/rebuild](/workflows/rebuild.md)
+- `pkgs-unstable` limited to Hyprland's coupled packages, hyprwm tools and commented fast movers — [decisions/release-policy](/decisions/release-policy.md)
 
 ## 2026-11-23
 

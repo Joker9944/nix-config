@@ -3,7 +3,6 @@
   lib,
   config,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 mkMixinModule "opencloud-desktop" {
@@ -15,7 +14,7 @@ mkMixinModule "opencloud-desktop" {
     # deadlocks on its sync-database lock; unsetting it puts every launch context in one namespace
     package =
       let
-        inherit (pkgs-unstable) opencloud-desktop;
+        inherit (pkgs) opencloud-desktop;
       in
       pkgs.symlinkJoin {
         name = "opencloud-desktop-session-agnostic-${opencloud-desktop.version}";

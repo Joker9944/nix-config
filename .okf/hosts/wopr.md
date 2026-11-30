@@ -5,7 +5,7 @@ description: A small VPS that restores public ingress after the cluster lost its
 tags: [host, server, edge, ingress, wireguard, tailscale, nginx]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-22T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 ---
 
 # What it is
@@ -127,9 +127,10 @@ ipsets, which `update-geoblock.service` fills from db-ip's monthly release and c
 connections are not logged here, so the block is verified from outside: check-host.net's TCP check
 on `:443` connects only from the allowed countries.
 
-`9100` is not in `allowedTCPPorts`; `mkAllowFrom` scopes it to the three spoke addresses:
-Prometheus scrapes over the tunnel, and `wg0` is not a trusted interface, so the rule is what admits
-it. node-exporter keeps its default **wildcard** bind, which leaves the port answering every tailnet
+`9100` is not in `allowedTCPPorts`; `mkAllowFrom` scopes it to the three spoke addresses arriving on
+`wg0`: Prometheus scrapes over the tunnel, and `wg0` is not a trusted interface, so the rule is what
+admits it. The interface match is what stops a spoke address forged on the public link, since
+reverse-path filtering is `loose`. node-exporter keeps its default **wildcard** bind, which leaves the port answering every tailnet
 peer whatever the rules say — `tailscale0` bypasses `nixos-fw` entirely, so only a Tailscale ACL
 closes that. The same posture the cluster's own node-exporter has.
 

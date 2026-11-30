@@ -2,7 +2,7 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -10,14 +10,14 @@ let
   id = "yazi";
 in
 mkHyprlandModule {
-  home.packages = with pkgs-unstable; [
+  home.packages = with pkgs; [
     exiftool
     mediainfo
   ];
 
   programs.yazi = {
     enable = true;
-    package = pkgs-unstable.yazi;
+    package = pkgs.yazi;
 
     # WORKAROUND(nostalgic-lovelace) Has to be set since `home.stateVersion` is less than "26.05"
     shellWrapperName = "y";
@@ -31,7 +31,7 @@ mkHyprlandModule {
         }
         {
           desc = "Open with";
-          run = "clear; ${lib.getExe pkgs-unstable.File-MimeInfo} --ask %s1";
+          run = "clear; ${lib.getExe pkgs.File-MimeInfo} --ask %s1";
           block = true;
           for = "linux";
         }
@@ -40,12 +40,12 @@ mkHyprlandModule {
       plugin.prepend_previewers = [
         {
           url = "*.md";
-          run = "piper -- CLICOLOR_FORCE=1 ${lib.getExe pkgs-unstable.glow} --width=$w --style=dark \"$1\"";
+          run = "piper -- CLICOLOR_FORCE=1 ${lib.getExe pkgs.glow} --width=$w --style=dark \"$1\"";
         }
       ];
     };
 
-    plugins.piper.package = pkgs-unstable.yaziPlugins.piper;
+    plugins.piper.package = pkgs.yaziPlugins.piper;
   };
 
   wayland.windowManager.hyprland.settings = {

@@ -2,7 +2,7 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -20,7 +20,7 @@ mkHyprlandModule {
   config = lib.mkIf cfg.launcher.rofi.enable {
     programs.rofi = {
       enable = true;
-      package = pkgs-unstable.rofi;
+      package = pkgs.rofi;
 
       extraConfig = {
         display-drun = "launch";
@@ -44,7 +44,7 @@ mkHyprlandModule {
         "window"
       ];
 
-      plugins = [ pkgs-unstable.rofi-calc ];
+      plugins = [ pkgs.rofi-calc ];
 
       terminal = cfg.terminal.package.meta.mainProgram;
 

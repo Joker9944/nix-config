@@ -5,7 +5,7 @@
 }:
 {
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 mkMixinModule "spotify" {
@@ -14,8 +14,8 @@ mkMixinModule "spotify" {
   programs.spicetify = {
     enable = true;
 
-    spotifyPackage = pkgs-unstable.spotify;
-    spicetifyPackage = pkgs-unstable.spicetify-cli;
+    spotifyPackage = pkgs.spotify;
+    spicetifyPackage = pkgs.spicetify-cli;
   };
 
   schemes.spicetify.enable = true;

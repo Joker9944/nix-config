@@ -2,7 +2,7 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 mkHyprlandModule {
@@ -82,11 +82,11 @@ mkHyprlandModule {
         iconTheme = lib.mkDefault { inherit (config.schemes.icons) name package; };
 
         qtCompat = {
-          qt5DecorationsPackage = pkgs-unstable.qadwaitadecorations;
-          qt6DecorationsPackage = pkgs-unstable.qadwaitadecorations-qt6;
+          qt5DecorationsPackage = pkgs.qadwaitadecorations;
+          qt6DecorationsPackage = pkgs.qadwaitadecorations-qt6;
         };
 
-        xdgDesktopPortalGtkPackage = pkgs-unstable.xdg-desktop-portal-gtk;
+        xdgDesktopPortalGtkPackage = pkgs.xdg-desktop-portal-gtk;
       };
 
       schemes = {

@@ -1,12 +1,12 @@
 { mkHyprlandModule, ... }:
-{ pkgs-unstable, ... }:
+{ pkgs, ... }:
 mkHyprlandModule {
-  home.packages = [ pkgs-unstable.udiskie ];
+  home.packages = [ pkgs.udiskie ];
 
   services = {
     udiskie = {
       enable = true;
-      package = pkgs-unstable.udiskie;
+      package = pkgs.udiskie;
 
       tray = "never";
     };

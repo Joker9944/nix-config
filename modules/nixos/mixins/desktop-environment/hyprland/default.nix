@@ -9,6 +9,7 @@
 {
   lib,
   config,
+  pkgs,
   pkgs-unstable,
   ...
 }:
@@ -57,7 +58,7 @@ flake.lib.modules.mkDefaultModule
           withUWSM = true;
         };
 
-        environment.systemPackages = with pkgs-unstable; [ kitty ];
+        environment.systemPackages = [ pkgs.kitty ];
 
         # Override graphics drivers with Hyprland's, via the mesa overlay above
         hardware.graphics = {

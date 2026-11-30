@@ -97,6 +97,7 @@ flake.lib.modules.mkDefaultModule
       # node-exporter already has.
       extraCommands = flake.lib.network.mkAllowFrom {
         sources = map (spoke: spoke.address) (builtins.attrValues wg.spokes);
+        interface = "wg0";
         tcp = [ 9100 ];
       };
     };

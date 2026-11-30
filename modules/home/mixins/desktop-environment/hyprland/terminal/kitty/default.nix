@@ -2,7 +2,7 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
 mkDefaultHyprlandModule { dir = ./.; } {
   programs.kitty = {
     enable = true;
-    package = pkgs-unstable.kitty;
+    package = pkgs.kitty;
   };
 
   mixins.desktopEnvironment.hyprland.terminal = {

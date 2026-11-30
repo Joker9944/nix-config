@@ -28,6 +28,7 @@ mkMixinModule "steam" {
       remotePlay.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
 
+      # unstable: new GE builds carry fixes for current game releases
       extraCompatPackages = with pkgs-unstable; [ proton-ge-bin ];
       extraPackages = with pkgs; [ libstrangle ];
 
@@ -62,14 +63,15 @@ mkMixinModule "steam" {
     rulesProvider = pkgs.ananicy-rules-cachyos;
 
     # WORKAROUND moves realtime tasks to the root cgroup to move them to the ananicy-cpp controlled cgroups.
-    # This messes with polkit, for examples takes hyprland out of the session slice cgroup which breaks various things.
+    # That pulls them out of their session or user-service cgroup (PipeWire's rtkit data loops today; Hyprland
+    # when it ran realtime), which breaks logind/polkit session association.
     settings.cgroup_realtime_workaround = lib.mkForce false;
   };
 
   environment = with pkgs; {
     systemPackages = [
       mangohud
-      pkgs-unstable.r2modman
+      pkgs.r2modman
     ];
   };
 

@@ -1,10 +1,10 @@
 { mkHyprlandModule, ... }:
-{ pkgs-unstable, ... }:
+{ pkgs, ... }:
 mkHyprlandModule {
-  home.packages = [ pkgs-unstable.wl-clipboard ]; # Wayland clipboard utilities
+  home.packages = [ pkgs.wl-clipboard ]; # Wayland clipboard utilities
 
   services.cliphist = {
     enable = true;
-    package = pkgs-unstable.cliphist;
+    package = pkgs.cliphist;
   };
 }

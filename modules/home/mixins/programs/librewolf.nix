@@ -2,7 +2,6 @@
 {
   lib,
   pkgs,
-  pkgs-unstable,
   config,
   ...
 }:
@@ -44,9 +43,7 @@ mkMixinModule "librewolf" {
     };
 
     firefoxpwa.package = pkgs.wrapFirefox (
-      # HACK on unstable until https://github.com/NixOS/nixpkgs/issues/570721 lands; 2.20.0 and older
-      # segfault on Gecko 158
-      (pkgs-unstable.firefoxpwa-unwrapped.override {
+      (pkgs.firefoxpwa-unwrapped.override {
         firefoxRuntime = pkgs.librewolf-unwrapped;
       }).overrideAttrs
         (prev: {

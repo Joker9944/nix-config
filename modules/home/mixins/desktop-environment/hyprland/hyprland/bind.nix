@@ -7,14 +7,15 @@
 {
   lib,
   config,
+  pkgs,
   pkgs-unstable,
   ...
 }:
 mkHyprlandModule {
-  home.packages = with pkgs-unstable; [
-    brightnessctl
-    playerctl
-    hyprshutdown
+  home.packages = [
+    pkgs.brightnessctl
+    pkgs.playerctl
+    pkgs-unstable.hyprshutdown
   ];
 
   wayland.windowManager.hyprland.settings.bind =

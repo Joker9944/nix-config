@@ -35,6 +35,15 @@ in
     expected = rule "192.168.0.21" "tcp" "2049";
   };
 
+  testInterfaceRestrictsInput = {
+    expr = mkAllowFrom {
+      sources = [ "10.0.0.2" ];
+      interface = "wg0";
+      tcp = [ 9100 ];
+    };
+    expected = "iptables -w -A nixos-fw -i wg0 -s 10.0.0.2 -p tcp -m multiport --dports 9100 -j nixos-fw-accept";
+  };
+
   testEmptySourcesThrows = {
     expr =
       (builtins.tryEval (mkAllowFrom {

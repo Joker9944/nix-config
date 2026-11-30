@@ -22,14 +22,16 @@ mkMixinModule "claude-code" {
   programs = {
     claude-code = {
       enable = true;
+      # unstable: ships near-daily
       package = pkgs-unstable.claude-code;
 
       context = ./files/CLAUDE.md;
 
       enableMcpIntegration = lib.mkDefault config.programs.mcp.enable;
 
-      # Setting `settings` at all makes `~/.claude/settings.json` a read-only store symlink, so
-      # everything `/config` and `/model` would otherwise persist has to live here too.
+      # Declared keys are re-applied on every activation; anything `/config` or `/model` writes to
+      # an undeclared key persists, and dropping a declaration leaves the key in the file.
+      mutableSettings = true;
       settings = {
         model = "opus";
         effortLevel = "medium";
@@ -54,12 +56,12 @@ mkMixinModule "claude-code" {
 
       lspServers = {
         nix = {
-          command = lib.getExe pkgs-unstable.nil;
+          command = lib.getExe pkgs.nil;
           extensionToLanguage.".nix" = "nix";
         };
 
         haskell = {
-          command = lib.getExe' pkgs-unstable.haskellPackages.haskell-language-server "haskell-language-server-wrapper";
+          command = lib.getExe' pkgs.haskellPackages.haskell-language-server "haskell-language-server-wrapper";
           args = [ "--lsp" ];
           extensionToLanguage = {
             ".hs" = "haskell";
@@ -69,7 +71,7 @@ mkMixinModule "claude-code" {
 
         typescript = {
           args = [ "--stdio" ];
-          command = lib.getExe pkgs-unstable.typescript-language-server;
+          command = lib.getExe pkgs.typescript-language-server;
           extensionToLanguage = {
             ".js" = "javascript";
             ".jsx" = "javascriptreact";
@@ -79,12 +81,12 @@ mkMixinModule "claude-code" {
         };
 
         cue = {
-          command = lib.getExe pkgs-unstable.cuelsp;
+          command = lib.getExe pkgs.cuelsp;
           extensionToLanguage.".cue" = "cue";
         };
 
         python = {
-          command = lib.getExe pkgs-unstable.ty;
+          command = lib.getExe pkgs.ty;
           args = [ "server" ];
           extensionToLanguage = {
             ".py" = "python";

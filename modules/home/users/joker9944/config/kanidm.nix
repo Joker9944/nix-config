@@ -1,7 +1,7 @@
 _:
-{ pkgs-unstable, ... }:
+{ pkgs, ... }:
 {
-  home.packages = with pkgs-unstable; [
+  home.packages = with pkgs; [
     kanidm_1_11
     openldap
   ];
