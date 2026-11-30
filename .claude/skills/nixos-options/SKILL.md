@@ -5,7 +5,7 @@ description: Look up authoritative NixOS system module options (name, type, defa
 
 # nixos-options
 
-This skill queries the *pinned* NixOS `options.json` before you write system config. It is generated from the nixpkgs revision `flake.lock` currently pins (release-26.05 at the time of writing), so it describes exactly the option set this flake evaluates against.
+This skill queries the *pinned* NixOS `options.json` before you write system config. It is generated from the nixpkgs revision `flake.lock` currently pins, so it describes exactly the option set this flake evaluates against.
 
 `nixos-options` is the system-level sibling of `hm-options`. Same engine, same subcommands, different dataset.
 
@@ -75,11 +75,11 @@ The JSON is built from `eval-config.nix` with `modules = [ ]` (see `pkgs/nix-opt
 
 For those, a miss tells you nothing. Read the input's own module source or docs instead.
 
-## Common hallucination traps in 26.05
+## Common hallucination traps
 
 Options a model is likely to write from memory that are **not** in the pinned dataset. Every replacement below was verified against it.
 
-| Guessed (wrong) | Actual in 26.05 |
+| Guessed (wrong) | Actual |
 |---|---|
 | `hardware.opengl.*` | `hardware.graphics.*` (and `driSupport32Bit` → `enable32Bit`) |
 | `hardware.pulseaudio.enable` | `services.pulseaudio.enable` |
@@ -92,6 +92,7 @@ Options a model is likely to write from memory that are **not** in the pinned da
 | `services.openssh.permitRootLogin` | `services.openssh.settings.PermitRootLogin` |
 | `services.openssh.passwordAuthentication` | `services.openssh.settings.PasswordAuthentication` |
 | `nix.autoOptimiseStore` | `nix.settings.auto-optimise-store` |
+| `programs.regreet.*` | `services.displayManager.regreet.*` |
 
 Two patterns generalize beyond this table, and are worth applying to any option you're unsure of: **things are migrating out from under `services.xserver`** as X11 stops being the assumed display stack, and **daemon config is collapsing into a freeform `settings` attrset** that mirrors the upstream config file's own key names — which is why `PermitRootLogin` is capitalized. Treat the table as non-exhaustive.
 

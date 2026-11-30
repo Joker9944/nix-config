@@ -7,6 +7,9 @@ An index of bundle changes, not a narrative — one line per change, in the form
 - regreet options live under `services.displayManager.regreet` — [architecture/module-layout](/architecture/module-layout.md), [reference/gtk-theming](/reference/gtk-theming.md)
 - krank-tree app removed; issue links are checked by hand — [workflows/track-upstream-blockers](/workflows/track-upstream-blockers.md)
 - update-geoblock handles only expected error classes; bugs crash — [decisions/geoblock-at-the-edge](/decisions/geoblock-at-the-edge.md)
+- Release bump steps gain baseline closures, closure diff and pkgs-unstable sweep, plus bump traps — [workflows/release-upgrade](/workflows/release-upgrade.md)
+- Pre-commit checks extensionless Python by shebang — [workflows/formatting-and-cspell](/workflows/formatting-and-cspell.md)
+- Bundle declares OKF v0.3 — [index](/index.md)
 
 ## 2026-11-23
 

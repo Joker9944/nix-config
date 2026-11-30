@@ -5,7 +5,7 @@ description: Look up authoritative home-manager module options (name, type, defa
 
 # home-manager-options
 
-This skill lets you query the *pinned* home-manager options.json before writing home-manager config. That JSON is the source of truth for this flake — it's generated from whatever home-manager revision `flake.lock` currently pins (release-26.05 at the time of writing).
+This skill lets you query the *pinned* home-manager options.json before writing home-manager config. That JSON is the source of truth for this flake — it's generated from whatever home-manager revision `flake.lock` currently pins.
 
 ## When to call `hm-options`
 
@@ -32,16 +32,17 @@ The only reason to read source afterwards is if you need to understand *implemen
 
 The JSON is rebuilt from whatever `flake.lock` pins, so the moment home-manager is bumped it describes the *new* release while every other source still describes the old one. Mid-release recall and reality mostly agree and guessing is cheap; right after a bump they diverge and guessing is expensive. Reading module source doesn't settle it either, since an upgrade has two trees in play and it's easy to read the one you're leaving. See `.okf/workflows/release-upgrade.md`.
 
-## Common hallucination traps in 26.05
+## Common hallucination traps
 
 These are options a model is likely to write from memory that **do not exist** in the pinned revision. Look them up before writing.
 
-| Guessed (wrong) | Actual in 26.05 |
+| Guessed (wrong) | Actual |
 |---|---|
 | `programs.vscode.extensions` | `programs.vscode.profiles.<name>.extensions` — extensions, `userSettings`, `keybindings` all moved under `profiles.<name>` |
 | `programs.direnv.enableNixDirenv` | `programs.direnv.nix-direnv.enable` (same for `mise.enable`) |
 | `programs.fish.abbreviations` | `programs.fish.shellAbbrs` |
 | `services.gpg-agent.sshSupport` / `.enableSSHSupport` | `services.gpg-agent.enableSshSupport` |
+| `programs.fzf.fileWidgetCommand` / `.changeDirWidgetCommand` | `programs.fzf.fileWidget.command` / `.changeDirWidget.command` |
 
 Consider this table non-exhaustive — the point is that the exact-name recall is unreliable. When in doubt, `hm-options list <namespace>` and `hm-options get <path>`.
 

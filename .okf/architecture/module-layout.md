@@ -175,7 +175,7 @@ A script that shells out to `git` does **not** list it in `runtimeInputs` — `i
 default, so it gets the caller's git: nixpkgs' on a dev machine, the runner's in CI. Anything
 operating on a working copy already presupposes git, and pinning a second copy into the closure
 buys nothing the ambient one doesn't already do better, since the repo, its config and its hooks are
-ambient regardless. `apps.nix#krank-tree` and `apps/nix-schemes#update-schemes` both rely on this.
+ambient regardless. `apps/nix-schemes#update-schemes` relies on this.
 
 Two boundaries. This is an argument about `git` specifically, from it being a precondition for the
 repo existing — every other tool still gets declared. And it does not hold under systemd, where the

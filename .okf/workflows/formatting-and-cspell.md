@@ -5,7 +5,7 @@ description: What the pre-commit hooks enforce (nixfmt, shfmt, ruff, ty, ruff-fo
 tags: [workflow, formatting, spellcheck, pre-commit]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-07T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -39,6 +39,9 @@ sandbox no project config can reach, so every `writePython3Bin` call passes `doC
 `ty` resolves imports against `settings.python`, which points at a `python3.withPackages` env
 carrying `pillow` — without it the cursor scripts' `from PIL import …` is an `unresolved-import`.
 A script's own `__doc__` is `str | None` to ty, so the usage lines read `(__doc__ or "").strip()`.
+
+The hooks select Python by shebang as well as extension, so an extensionless script is checked too;
+a local `ruff check .` skips it, `nix flake check` does not.
 
 `ruff-format` doesn't rewrap prose, so an over-long docstring or comment is a manual fix.
 

@@ -5,7 +5,7 @@ description: How deferred "do this at the next nixpkgs/home-manager release" cha
 tags: [workflow, upgrade, nixpkgs, home-manager]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-09-25T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 ---
 
 # Trigger
@@ -67,7 +67,13 @@ configuration that loads the mixin, not just those enabling it.
 
 Only two inputs are pinned to a release; everything else follows `nixpkgs`/unstable.
 
-1. Bump the two pinned inputs in `flake.nix` to the new release, then `nix flake update`:
+0. On the old lock, build every `nixosConfigurations.<host>` toplevel, every
+   `homeConfigurations."<user>@<host>"` activation package, and `hm-options` / `nixos-options`,
+   each with its own `--out-link result-old.<name>` (`/result*` is gitignored). Name the link at
+   build time: renaming an out-link afterwards orphans its auto GC root.
+1. Bump the two pinned inputs in `flake.nix` to the new release, then
+   `nix flake update nixpkgs home-manager` — only those two, so the step 3 diff shows the release
+   and nothing else:
    * `nixpkgs.url = "github:NixOS/nixpkgs/nixos-<new-release>"`
    * `home-manager.url = "github:nix-community/home-manager/release-<new-release>"`
 
@@ -77,10 +83,28 @@ Only two inputs are pinned to a release; everything else follows `nixpkgs`/unsta
    The dev shell's `hm-options` / `nixos-options` rebuild against the new pin on the next
    `direnv reload`. From here until the upgrade is done they are the only non-stale account of what
    the options are — surface and traps in `.claude/skills/{home-manager-options,nixos-options}/SKILL.md`.
-2. `grep -rn 'UPGRADE(<new-release>)' .` — deterministic, and any older `UPGRADE(<older>)` tokens
-   that are now ≤ the new release are also actionable.
-3. Work each hit: apply the change and remove the marker. The comment at the site says what to do.
-4. Rebuild and verify per [rebuild](rebuild.md).
+2. Build the same set into `result-new.<name>` and fix until all build and `nix flake check` passes
+   — see the traps below.
+3. `nix store diff-closures result-old.<name> result-new.<name>` per closure. Done before the
+   markers, so it shows upstream movement only. An entry going `→ ∅` is usually a second version
+   collapsing into one, not a removal; confirm with `nix path-info -r`.
+4. `grep -rn 'UPGRADE(<new-release>)' .` — deterministic, and any older `UPGRADE(<older>)` tokens
+   that are now ≤ the new release are also actionable. Work each hit: apply the change and remove
+   the marker. The comment at the site says what to do.
+5. Move `pkgs-unstable` users back to `pkgs` where the new stable carries an adequate version.
+6. Rebuild and verify per [rebuild](rebuild.md).
+
+# Traps at a bump
+
+* **Infinite recursion in every configuration** — upstream wrapped a whole namespace we declare
+  extension options under in `mkRenamedOptionModule` (`programs.regreet` →
+  `services.displayManager.regreet` in 26.11). The alias forwards our `mkIf`-guarded definitions
+  back into the option the guard reads. Move our options to the new path; a nested `mkDefault`
+  written to the old path also fails, as a type error, since the alias does not discharge it.
+* **A pname rename** breaks anything keyed by pname — `allowUnfreePackages`, and lookups such as
+  the `jetbrains.idea` → `intellij-idea` one in `modules/home/public/jetbrains.nix`.
+* **Newer linters** in the pre-commit hooks fail `nix flake check` on untouched files
+  ([formatting-and-cspell](formatting-and-cspell.md)).
 
 # Related
 

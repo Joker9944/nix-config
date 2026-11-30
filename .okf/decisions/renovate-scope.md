@@ -5,7 +5,7 @@ description: Renovate is scoped to action digest pins; flake.lock and pkgs/*.nix
 tags: [decision, ci, renovate, flake, updates]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-08-12T00:00:00Z
+  at: 2026-11-30T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -52,7 +52,7 @@ without the config surface.
   is hand-edited rather than arriving as a PR.
 
 Revisit if upstream sets `currentValue` from `original.ref` and resolves node names through
-`root.inputs`. Two open pull requests would; krank watches both, and this decision is what they
+`root.inputs`. Two open pull requests would; the links below track both, and this decision is what they
 invalidate:
 
 * https://github.com/renovatebot/renovate/issues/43815 — both halves, except that `currentValue` is

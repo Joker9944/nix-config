@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: Tracking upstream blockers
-description: krank reports whether the issue links in workaround comments are still open; the /issues/ URL form it needs, the pre-commit hook that enforces it, and when to reach for krank:ignore-line.
+description: Issue links in workaround comments mark upstream blockers (krank-readable, no scanner wired up); the /issues/ URL form, the pre-commit hook that enforces it, and when to reach for krank:ignore-line.
 tags: [workflow, krank, upstream, workarounds]
 generated:
   by: claude-code/claude-opus-5
@@ -36,8 +36,7 @@ alike, so a pasted pull request link is normalised rather than silently going un
 cited for context rather than tracking takes `krank:ignore-line`.
 
 Discussions can never be tracked. Discussion numbers are a separate sequence from issues and pull
-requests, so rewriting one would silently point at an unrelated issue. `krank-tree` warns about any
-`/pull/` or `/discussions/` link it had to skip.
+requests, so rewriting one would silently point at an unrelated issue.
 
 Some blockers offer nothing krank can read — upstream may not accept issue reports at all. A
 stand-in issue in this repo is not a substitute: its state is downstream of your own attention,
