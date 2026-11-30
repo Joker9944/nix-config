@@ -16,8 +16,10 @@ mkMixinModule "fzf" {
       # fish gets fzf-fish instead
       enableFishIntegration = !fish.enable;
       defaultCommand = withFd "fd --type f";
-      fileWidgetCommand = withFd "fd --type f";
-      changeDirWidgetCommand = withFd "fd --type d";
+      fileWidget.command = withFd "fd --type f";
+      changeDirWidget.command = withFd "fd --type d";
+      # atuin owns Ctrl-R
+      historyWidget.command = "";
     };
 
     fish = lib.mkIf fish.enable {

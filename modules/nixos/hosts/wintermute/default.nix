@@ -12,7 +12,7 @@ flake.lib.modules.mkDefaultModule
 
     hardware.bluetooth.enable = true;
 
-    programs.regreet.hyprland.settings.window_rule = [
+    services.displayManager.regreet.hyprland.settings.window_rule = [
       {
         match.initial_class = "apps\\.regreet";
         monitor = "eDP-1";

@@ -6,7 +6,7 @@ flake.lib.modules.mkDefaultModule
     inherit args;
   }
   {
-    options.programs.regreet =
+    options.services.displayManager.regreet =
       let
         inherit (lib) mkOption types;
       in

@@ -58,7 +58,7 @@ Each `mkClassModule` branch of `modules/theme/compat.nix` imports the matching n
 (`<class>Modules.default`) and translates `custom.theme` into `schemes.*` options. Constraints that
 follow from the halves being modules separate from everything else that writes the same options:
 
-* Splitting an option's definitions across modules splits their merge order too. `programs.regreet.extraCss` is concatenated, so the fragment meant to win carries `lib.mkAfter` (`modules/nixos/mixins/desktop-environment/hyprland/regreet.nix`).
+* Splitting an option's definitions across modules splits their merge order too. `services.displayManager.regreet.extraCss` is concatenated, so the fragment meant to win carries `lib.mkAfter` (`modules/nixos/mixins/desktop-environment/hyprland/regreet.nix`).
 * `fonts.fontconfig.defaultFonts.*` concatenates rather than conflicts, so each generic needs exactly one owner.
 * The `homeManager` branch claims `monospace` and `emoji` — the generics whose name is itself a classification — leaving `sansSerif` to `modules/home/mixins/fonts.nix` as a content decision. Nothing sets `serif`.
 * That binding sits in the home branch rather than the shared body deliberately: naming a font obliges the tree to install it, and the theme's Nerd Font is ~220 MiB the NixOS closure has no use for — nothing system-side resolves a generic, since regreet names its font outright.

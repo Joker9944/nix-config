@@ -43,8 +43,6 @@ in
     joplin-desktop
     inkscape
     audacity
-
-    minio-client
   ];
 
   programs = {

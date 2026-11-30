@@ -26,7 +26,7 @@ flake.lib.modules.mkDefaultModule
       };
     };
 
-    programs.regreet.hyprland.settings.window_rule = [
+    services.displayManager.regreet.hyprland.settings.window_rule = [
       {
         match.initial_class = "apps\\.regreet";
         monitor = "DP-2";

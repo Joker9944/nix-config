@@ -20,9 +20,8 @@ there is nothing extra to write — `HACK` and `WORKAROUND` keep the meanings
 [architecture/comment-markers](/architecture/comment-markers.md) gives them. This is the opposite of
 `UPGRADE(<release>)`, which encodes a release gap rather than an upstream bug.
 
-`nix run .#krank-tree` scans every tracked file: still-open links report as `info`, closed ones as
-`error`, and it exits non-zero if there is any error. Export `GITHUB_TOKEN` to lift the 60
-calls/hour anonymous API limit.
+No scanner is wired up: krank depends on pcre v1, which nixpkgs dropped, so the `krank-tree` app
+is gone and links are checked by hand until a replacement lands.
 
 This bundle is scanned too, which is what a [decision](/decisions/index.md) ending in "revisit
 if …" should exploit: carry the URL that represents the condition, and the decision reports itself

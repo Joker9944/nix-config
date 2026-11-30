@@ -13,7 +13,7 @@
       assets = inputs.nix-assets.packages.${pkgs.stdenv.hostPlatform.system};
     in
     lib.mkIf cfg.enable {
-      programs.regreet = {
+      services.displayManager.regreet = {
         compositor = "hyprland";
 
         # Ordered explicitly since this overrides the scheme CSS, which arrives from a

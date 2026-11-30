@@ -96,7 +96,7 @@ in
 
         entries =
           let
-            desktopFile = "share/applications/1password.desktop";
+            desktopFile = "share/applications/com.onepassword.OnePassword.desktop";
             silent = pkgs.runCommandLocal "1password-silent-desktop-entry" { } ''
               install -Dm444 "${pkgs._1password-gui}/${desktopFile}" "$out/${desktopFile}"
               substituteInPlace "$out/${desktopFile}" \

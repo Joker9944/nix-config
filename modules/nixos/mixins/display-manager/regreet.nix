@@ -1,7 +1,7 @@
 { mkMixinModule, ... }:
 { config, pkgs-unstable, ... }:
 mkMixinModule "regreet" {
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
 
     # UPGRADE(26.11): drop; 0.5.0 stops showing the unstyled window before init (rharish101/ReGreet#168).

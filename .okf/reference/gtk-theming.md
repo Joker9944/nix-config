@@ -131,7 +131,7 @@ GTK nothing supplies that stylesheet, so the file renders at whatever the pack b
 
 `schemes.icons` closes the gap, rewriting the declarations at build time through
 `libSchemes.mkIconTheme { scheme, base }`. Class-agnostic, because the package is needed in both
-trees — `programs.regreet.iconTheme` on the system side, `gtk.iconTheme` on the user side — and
+trees — `services.displayManager.regreet.iconTheme` on the system side, `gtk.iconTheme` on the user side — and
 `nullOr` + `readOnly` like `schemes.scheme`, so it is simply `null` when no scheme is configured.
 `base` and `name` move together: a pack ships several variant directories and the right one cannot
 be derived from the package.

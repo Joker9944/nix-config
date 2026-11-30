@@ -47,7 +47,7 @@ in
   # graphical hosts, so both are gated on it — a server has no home-manager and needs neither.
   custom.nixpkgsCompat.allowUnfreePackages = lib.mkIf config.mixins.programs.home-manager.enable [
     "spotify"
-    "idea"
+    "intellij-idea"
     "pycharm"
     "webstorm"
     "lens-desktop"

@@ -3,14 +3,14 @@
 
   inputs = {
     # nixpkgs
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # HACK pinned to the parent of 9927f2e, which stops exporting the session env under uwsm; revert to main once https://github.com/hyprwm/Hyprland/issues/17071 lands
     hyprland.url = "github:hyprwm/Hyprland/489b111974fc1ecf7f4cd84e7d995ce84804e11e"; # cSpell:ignore hyprwm
 
     # home manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

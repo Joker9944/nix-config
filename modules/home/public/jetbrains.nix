@@ -101,7 +101,7 @@ _:
             inherit (product) name;
             cfg = product.value;
             package = determinePackage name cfg.package;
-            stubs = stubsLookup.${package.pname};
+            stubs = stubsLookup.${name};
             versionParts = lib.splitString "." package.version;
             versionStub = "${lib.elemAt versionParts 0}.${lib.elemAt versionParts 1}";
           in

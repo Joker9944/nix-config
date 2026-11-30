@@ -6,7 +6,7 @@ _:
   ...
 }:
 {
-  options.programs.regreet.hyprland =
+  options.services.displayManager.regreet.hyprland =
     let
       inherit (lib) mkPackageOption mkOption types;
     in
@@ -52,7 +52,7 @@ _:
 
   config =
     let
-      cfg = config.programs.regreet;
+      cfg = config.services.displayManager.regreet;
       getHyprlandExe = lib.getExe' cfg.hyprland.package;
 
       # UPGRADE(26.11): drop this local renderer; home-manager unstable exposes the
@@ -73,7 +73,7 @@ _:
         );
     in
     lib.mkIf (cfg.enable && cfg.compositor == "hyprland") {
-      programs.regreet.hyprland.execOnce = [
+      services.displayManager.regreet.hyprland.execOnce = [
         "${lib.getExe cfg.package}; ${getHyprlandExe "hyprctl"} dispatch exit"
       ];
 

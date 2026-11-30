@@ -78,7 +78,7 @@ in
       };
     in
     lib.mkIf cfg.enable {
-      programs.regreet = {
+      services.displayManager.regreet = {
         enable = lib.mkDefault true;
 
         theme = {

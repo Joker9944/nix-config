@@ -46,11 +46,11 @@ mkMixinModule "claude-code" {
 
       skills.nix-packages = ./files/skills/nix-packages;
 
-      plugins = [
-        "${inputs.claude-plugins-official}/plugins/skill-creator"
-        "${inputs.claude-plugins-official}/plugins/code-review"
-        "${inputs.claude-okf-skills}"
-      ];
+      plugins = {
+        skill-creator = "${inputs.claude-plugins-official}/plugins/skill-creator";
+        code-review = "${inputs.claude-plugins-official}/plugins/code-review";
+        okf-skills = "${inputs.claude-okf-skills}";
+      };
 
       lspServers = {
         nix = {
