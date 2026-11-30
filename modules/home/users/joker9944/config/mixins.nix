@@ -25,7 +25,7 @@ _: {
       loupe.enable = true;
       mpv.enable = true;
       navi.enable = true;
-      neovim.enable = false;
+      neovim.enable = true;
       nh.enable = true;
       opencloud-desktop.enable = true;
       pandoc.enable = true;

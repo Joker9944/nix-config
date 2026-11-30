@@ -1,6 +1,9 @@
 { mkMixinModule, ... }:
 { lib, pkgs, ... }:
 mkMixinModule "neovim" {
+  # vimtutor picks up the vim alias, but nvim's runtime lacks tutor/tutor.vim
+  home.shellAliases.vimtutor = "nvim +Tutor";
+
   programs.neovim = {
     enable = true;
 

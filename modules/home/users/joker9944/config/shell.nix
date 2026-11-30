@@ -1,5 +1,5 @@
 _:
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   home = {
     packages = [ pkgs.moor ];
@@ -18,4 +18,9 @@ _:
       caffeine = "systemd-inhibit --no-ask-password --what=idle --who=user --why=caffeine sleep infinity";
     };
   };
+
+  # before atuin's init, which only binds insert mode if it already exists
+  programs.fish.interactiveShellInit = lib.mkBefore ''
+    set -g fish_key_bindings fish_vi_key_bindings
+  '';
 }
