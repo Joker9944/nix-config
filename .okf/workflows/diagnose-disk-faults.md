@@ -5,7 +5,7 @@ description: Tell a dying drive from a bad cable when ZFS faults a pool member �
 tags: [workflow, zfs, smart, sata, hardware]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-04T00:00:00Z
+  at: 2026-12-01T00:00:00Z
 ---
 
 # Trigger
@@ -45,7 +45,7 @@ ls -l /dev/disk/by-id/wwn-0x<wwn>
 lsblk -o NAME,SERIAL,MODEL -d /dev/sd?
 ```
 
-`/dev/sdX` is assigned in discovery order, so it shifts whenever a device leaves the bus or a non-ATA disk appears — on mother `sdh` is a 10 GB iSCSI volume, not a pool member. The serial is the only handle that survives a reboot and identifies the drive in the chassis.
+`/dev/sdX` is assigned in discovery order, so it shifts whenever a device leaves the bus or a non-ATA disk appears — on mother every attached Longhorn volume (`IET VIRTUAL-DISK`, over iSCSI) takes one of the letters. The serial is the only handle that survives a reboot and identifies the drive in the chassis.
 
 # 4. SMART: media or interface?
 
@@ -60,7 +60,7 @@ The `smartd` mixin puts `smartmontools` in `environment.systemPackages` — the 
 | `Reallocated_Sector_Ct`, `Current_Pending_Sector`, `Offline_Uncorrectable` | the platters are failing. Replace the drive. |
 | `UDMA_CRC_Error_Count` | corrupted frames on the SATA link. Replace the cable. |
 
-Read it across every member, not just the accused: one drive with CRC errors while its siblings sit at zero localises the fault to that port.
+On mother, Scrutiny (`svc:mother-scrutiny`) shows these attributes per disk with history; it collects daily, so a current reading still needs `smartctl`. Read it across every member, not just the accused: one drive with CRC errors while its siblings sit at zero localises the fault to that port.
 
 # 5. Confirm with link speed
 
@@ -68,7 +68,7 @@ Read it across every member, not just the accused: one drive with CRC errors whi
 cat /sys/class/ata_link/*/sata_spd
 ```
 
-libata steps a link down 6.0 → 3.0 → 1.5 Gbps as CRC errors accumulate, pinning `sata_spd_limit`. A member negotiating below its siblings is independent proof of a physical-layer fault.
+libata steps a link down 6.0 → 3.0 → 1.5 Gbps as CRC errors accumulate, pinning `sata_spd_limit`. A member negotiating below its siblings is independent proof of a physical-layer fault; `<unknown>` means the link never came up.
 
 To find the port:
 
@@ -81,10 +81,11 @@ cat /sys/class/ata_port/ata<N>/port_no
 
 # 6. Fix, then verify
 
-Reseat or swap the cable; moving the drive to a spare port isolates a bad connector from a bad cable. `sata_spd_limit` is runtime state, so reboot and re-read `sata_spd` — back at full speed means the link is genuinely healthy. Then `zpool clear <pool>`, let the resilver finish, and scrub.
+Reseat, or swap in a cable proven on a healthy port — errors that survive it rule the cable out. Then swap the two drives' board-end connectors: errors that follow the drive indict the drive's interface, errors that stay indict the port. `sata_spd_limit` is runtime state, so reboot and re-read `sata_spd` — back at full speed means the link is genuinely healthy. Then `zpool clear <pool>`, let the resilver finish, and scrub.
 
 # Gotchas
 
+* **An `OfflineUncorrectableSector` push is a CRC increase.** smartd words every `-U` alert that way whatever its attribute, and the mixin points `-U` at 199.
 * **`UDMA_CRC_Error_Count` never resets.** It is lifetime-cumulative, so a fixed cable keeps its old value. Record the number and check it stops growing.
 * **A scrub that finishes too fast did not run.** Compare the duration against the pool's size and its previous scrubs in `zpool history`; chronos takes about eight hours, so a 65-second `scrub repaired 0B` is an abort.
 * **A faulted member generates no new kernel errors**, because ZFS stops sending it I/O. An empty `journalctl -k | grep ata` is not a clean bill of health.

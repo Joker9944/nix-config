@@ -1,6 +1,36 @@
 { flake, ... }@args:
 # NAS worker: k3s agent + ZFS (chronos) + NFS. Joins via the kube-vip endpoint.
 # hardware-configuration.nix is generated on the machine at rollout.
+let
+  # The disk inventory smartd and scrutiny share. WWN rather than the
+  # ata-*_<serial> form so an alert maps straight onto a `zpool status` line;
+  # the serial identifies it in the chassis.
+  disks =
+    let
+      sata = wwn: {
+        device = "/dev/disk/by-id/wwn-0x${wwn}";
+        type = "sat";
+      };
+      nvme = eui: {
+        device = "/dev/disk/by-id/nvme-eui.${eui}";
+        type = "nvme";
+      };
+    in
+    map sata [
+      "50014ee216f1caac" # WD-WX52D6595S6U
+      "50014ee2c19d268f" # WD-WX62D656UTZF
+      "50014ee2c083e7e4" # WD-WXP2D53H7NLK
+      "50014ee215d82378" # WD-WXF2D53K625L
+      "50014ee2161dc96e" # WD-WX42DA37PS27
+      "50014ee2161df97a" # WD-WX12D93PD9J6
+      "50014ee26b732b89" # WD-WX52D93K4FSC
+      "50014ee26b70d757" # WD-WX12DA3PTHTC
+    ]
+    ++ [
+      (nvme "e8238fa6bf530001001b448b4c1f4e59") # WD Red SN700, OS
+      (nvme "5cd2e4b0161e0100") # Optane M10, chronos log; no self-tests
+    ];
+in
 flake.lib.modules.mkDefaultModule
   {
     dir = ./.;
@@ -67,33 +97,18 @@ flake.lib.modules.mkDefaultModule
         # nine with it. The unit has no Restart=, so that death is permanent.
         extraOptions = [ "-q never" ];
 
-        devices =
-          let
-            sata = wwn: {
-              device = "/dev/disk/by-id/wwn-0x${wwn}";
-              options = "-d sat";
-            };
-            nvme = eui: {
-              device = "/dev/disk/by-id/nvme-eui.${eui}";
-              options = "-d nvme";
-            };
-          in
-          # WWN rather than the ata-*_<serial> form so an alert maps straight
-          # onto a `zpool status` line; the serial identifies it in the chassis.
-          map sata [
-            "50014ee216f1caac" # WD-WX52D6595S6U
-            "50014ee2c19d268f" # WD-WX62D656UTZF
-            "50014ee2c083e7e4" # WD-WXP2D53H7NLK
-            "50014ee215d82378" # WD-WXF2D53K625L
-            "50014ee2161dc96e" # WD-WX42DA37PS27
-            "50014ee2161df97a" # WD-WX12D93PD9J6
-            "50014ee26b732b89" # WD-WX52D93K4FSC
-            "50014ee26b70d757" # absent: ata8 PHY dead, awaiting a cable swap
-          ]
-          ++ [
-            (nvme "e8238fa6bf530001001b448b4c1f4e59") # WD Red SN700, OS
-            (nvme "5cd2e4b0161e0100") # Optane M10, chronos log; no self-tests
-          ];
+        devices = map (disk: {
+          inherit (disk) device;
+          options = "-d ${disk.type}";
+        }) disks;
+      };
+
+      scrutiny.collector.settings = {
+        # The allow-list matches only `smartctl --scan` names (/dev/sdX), so
+        # listing by-id paths filters out every scanned device — Longhorn's
+        # iSCSI volumes included — and the overrides add exactly the inventory.
+        allow_listed_devices = map (disk: disk.device) disks;
+        devices = disks;
       };
     };
 

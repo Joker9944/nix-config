@@ -4,6 +4,10 @@ An index of bundle changes, not a narrative — one line per change, in the form
 
 ## 2026-12-01
 
+- smartd's `OfflineUncorrectableSector` push reports attribute 199 — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
+- Release bump checks for pending ZFS pool feature upgrades — [workflows/release-upgrade](/workflows/release-upgrade.md)
+- Scrutiny on mother, published as `svc:mother-scrutiny` behind a unix-socket proxy; serve state persists in tailscaled — [hosts/nyx-cluster](/hosts/nyx-cluster.md), [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
+- Cable-then-port isolation swap, `<unknown>` link speed, stale `sdh` mapping dropped — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
 - Crudini case-merge wrinkle stated without the removed vlc mixin — [decisions/desktop-files-at-build-time](/decisions/desktop-files-at-build-time.md)
 - New mixin files must be git-tracked before auto-discovery sees them — [workflows/add-mixin](/workflows/add-mixin.md)
 

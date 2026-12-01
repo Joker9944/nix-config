@@ -5,7 +5,7 @@ description: How deferred "do this at the next nixpkgs/home-manager release" cha
 tags: [workflow, upgrade, nixpkgs, home-manager]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-30T00:00:00Z
+  at: 2026-12-01T00:00:00Z
 ---
 
 # Trigger
@@ -93,6 +93,10 @@ Only two inputs are pinned to a release; everything else follows `nixpkgs`/unsta
    the marker. The comment at the site says what to do.
 5. Move `pkgs-unstable` users back to `pkgs` where the new stable carries an adequate version.
 6. Rebuild and verify per [rebuild](rebuild.md).
+7. Once mother runs the new kernel module, `zpool upgrade` (no arguments) lists features the pools do
+   not have yet. Enabling one is irreversible and an older ZFS (rescue media, a TrueNAS import) can
+   no longer import the pool, so it is a decision, not a chore. `zpool upgrade <pool>` enables the
+   rest; features marked `(*)` need `zpool set feature@<name>=enabled`.
 
 # Traps at a bump
 
