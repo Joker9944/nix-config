@@ -5,7 +5,7 @@ description: A small VPS that restores public ingress after the cluster lost its
 tags: [host, server, edge, ingress, wireguard, tailscale, nginx]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-30T00:00:00Z
+  at: 2026-12-02T00:00:00Z
 ---
 
 # What it is
@@ -34,9 +34,9 @@ chosen: a random stable suffix, not `::1` (every v6 scanner's first guess) and n
 competing default route on top. nginx carries a separate `listen [::]:443`, so `:443` serves both
 families while the tunnel to the cluster stays v4. A client's v4 and v6 addresses are unrelated, so
 the geo allowlist has to cover both families per party —
-a v4-only rule locks out the same client arriving over v6, which browsers prefer. Disks come from the `server-longhorn-v1`
-template with
-`longhorn` left at its `null` default, which gates that partition off and leaves a plain ESP plus
+a v4-only rule locks out the same client arriving over v6, which browsers prefer. Disks come from the `custom.disko.layout.server`
+module with
+`size.longhorn` left at its `null` default, which gates that partition off and leaves a plain ESP plus
 btrfs `root`/`home`/`nix`.
 
 # The splice

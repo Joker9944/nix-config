@@ -5,7 +5,7 @@ description: Every reusable module declares one `enable` flag under `options.mix
 tags: [architecture, modules, convention]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-05T00:00:00Z
+  at: 2026-12-02T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -44,6 +44,8 @@ assertion = lib.count (l: l.enable) (lib.attrValues config.mixins.boot.loader) <
 ```
 
 Dropping a new leaf into `loader/` auto-registers it in the count — nothing to update. Hosts pick with `mixins.boot.loader.<name>.enable = true`.
+
+The disk layouts under `modules/nixos/public/custom/disko/` take the same shape outside the mixin tree: one public module per layout at `custom.disko.layout.<name>`, each declaring only the `size.*` it reads, with the same assertion in `default.nix`. That aggregator also imports disko's NixOS module for every host; the layout choices are in [/decisions/disk-layouts](/decisions/disk-layouts.md).
 
 `desktopEnvironment` (gnome/hyprland/kde-plasma) and `displayManager` are the same pick-one shape but rely on convention — no assertion. Prefer this leaf-per-variant category over an `enable + type` enum: an enum centralizes every variant's config behind a switch and reintroduces an option beyond `enable`, whereas leaves decompose into files and keep the constraint in the category shape.
 

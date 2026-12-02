@@ -5,7 +5,7 @@ description: Declare a host, harvest its hardware facts from the live installer,
 tags: [workflow, install, nixos, disko, sops]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-03T00:00:00Z
+  at: 2026-12-02T00:00:00Z
 ---
 
 # Trigger
@@ -37,7 +37,7 @@ ssh nixos@<ip> 'sudo nixos-generate-config --show-hardware-config --no-filesyste
   > modules/nixos/hosts/<name>/hardware-configuration.nix
 ```
 
-`--show-hardware-config` prints to stdout instead of writing a tree under `/mnt/etc/nixos`; `--no-filesystems` omits `fileSystems`, which disko owns. Use `lsblk` output to fill the disk `name` in `disks.nix`.
+`--show-hardware-config` prints to stdout instead of writing a tree under `/mnt/etc/nixos`; `--no-filesystems` omits `fileSystems`, which disko owns. Use `lsblk` output to fill the disk `device` in `disks.nix`.
 
 Then prepend `_:` to the generated file (step 1) and `git add` it — see the flake-visibility gotcha below.
 
@@ -77,9 +77,12 @@ chmod 600 seed/etc/passwd-hash/joker9944
 # 4. Install
 
 ```bash
+ssh nixos@<ip> sudo blkdiscard -f /dev/<disk>
 nix run github:nix-community/nixos-anywhere -- \
   --flake .#<name> --target-host nixos@<ip> --extra-files ./seed
 ```
+
+`blkdiscard` marks the whole drive free so the [over-provisioning gap](/decisions/disk-layouts.md) counts as spare area.
 
 `--extra-files` ships the tree as `tar -cpf-` and extracts it at `/mnt` with `--no-same-owner`, so modes survive and the key lands root-owned.
 
@@ -93,6 +96,14 @@ The default phases are `kexec,disko,install,reboot`; kexec is what lets nixos-an
 ssh <name> systemctl status sops-install-secrets   # secret decrypted at activation
 ssh <name> systemctl --failed
 ```
+
+# 6. Desktops: enroll TPM2 unlock
+
+```bash
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-partlabel/disk-main-luks
+```
+
+PCR 0 measures the firmware, so a firmware update falls back to the passphrase; re-run with `--wipe-slot=tpm2` to re-enroll.
 
 # Gotchas
 

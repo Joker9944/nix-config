@@ -5,7 +5,7 @@ description: Every mixin under modules/nixos/mixins/ and modules/home/mixins/ de
 tags: [decision, modules, convention]
 generated:
   by: claude-code/claude-opus-4-8
-  at: 2026-09-04T00:00:00Z
+  at: 2026-12-02T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -30,7 +30,7 @@ Configuration values that differ per host or per user do **not** get lifted into
 
 # Trade-off accepted
 
-* **Some duplication is possible** across hosts when both want the same non-default tweak. The convention is to accept it until a genuine third case appears, then promote the pattern into a helper or into the mixin's default block. The disk layout is such a helper (`flake.lib.disko`) rather than a mixin — a *parametrized template* is a function, not an `enable` flag; see [architecture/custom-lib](/architecture/custom-lib.md).
+* **Some duplication is possible** across hosts when both want the same non-default tweak. The convention is to accept it until a genuine third case appears, then promote the pattern into a helper or into the mixin's default block. A *parametrized template* such as a disk layout is a public module rather than a mixin, since it needs options beyond `enable` — see [architecture/mixin-pattern](/architecture/mixin-pattern.md#mutually-exclusive-categories).
 
 # Related
 

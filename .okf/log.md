@@ -2,6 +2,11 @@
 
 An index of bundle changes, not a narrative — one line per change, in the form `CLAUDE.md` rule 3 sets.
 
+## 2026-12-02
+
+- Disk layout choices: over-provisioning, swapfile hibernate, no snapshots, TPM2 enrollment — [decisions/disk-layouts](/decisions/disk-layouts.md), [workflows/install-nixos](/workflows/install-nixos.md)
+- Disk layouts moved from `flake.lib.disko` to `custom.disko.layout.<name>` public modules — [architecture/mixin-pattern](/architecture/mixin-pattern.md), [architecture/custom-lib](/architecture/custom-lib.md), [decisions/enable-flag-mixins](/decisions/enable-flag-mixins.md), [hosts/nyx-cluster](/hosts/nyx-cluster.md), [hosts/wopr](/hosts/wopr.md)
+
 ## 2026-12-01
 
 - smartd's `OfflineUncorrectableSector` push reports attribute 199 — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)

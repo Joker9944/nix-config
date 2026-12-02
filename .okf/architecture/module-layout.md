@@ -5,7 +5,7 @@ description: On-disk layout for any nix module in the repo — single file for t
 tags: [architecture, modules, convention]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-30T00:00:00Z
+  at: 2026-12-02T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -185,7 +185,7 @@ unit's PATH is minimal; a service that shells out to `git` must pin it.
 
 Module files and directories are **kebab-case**; the mixin **option** they declare is **camelCase**. The filename is the kebab-case of the option name — `systemdBoot` ↔ `systemd-boot.nix`, `windowsSupport` ↔ `windows-support.nix`; single-word names coincide (`limine`). Digit escape: an option can't start with a digit, so `1password.nix` declares `_1password`.
 
-`lib/` is the exception: a lib file is named for the **function it exports, in camelCase** — `mkDiskoLayout.nix` → `flake.lib.disko.mkDiskoLayout`, `mkNixosConfiguration.nix`, etc. Namespace subdirs stay lowercase and are the attribute path (`configuration/`, `disko/`, `hyprland/`, `modules/`, `obfuscation/`).
+`lib/` is the exception: a lib file is named for the **function it exports, in camelCase** — `mkNixosConfiguration.nix` → `flake.lib.configuration.mkNixosConfiguration`, etc. Namespace subdirs stay lowercase and are the attribute path (`configuration/`, `hyprland/`, `modules/`, `obfuscation/`).
 
 # Related
 
