@@ -19,6 +19,25 @@ mkMixinModule "zfs" {
     secrets."zed/gotify-token".sopsFile = ./secrets/zed.yaml;
   };
 
+  # `history` only reads, so its arguments can stay open; `events` is pinned
+  # because `-c` clears the queue. sw/bin rather than a store path for the
+  # reason given in the smartd mixin.
+  security.sudo.extraRules = [
+    {
+      groups = [ "wheel" ];
+      commands =
+        map
+          (args: {
+            command = "/run/current-system/sw/bin/zpool ${args}";
+            options = [ "NOPASSWD" ];
+          })
+          [
+            "history *"
+            "events -v"
+          ];
+    }
+  ];
+
   services.zfs = {
     autoScrub.enable = true;
     trim.enable = lib.mkDefault true;

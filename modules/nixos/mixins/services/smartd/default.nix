@@ -39,6 +39,35 @@ mkMixinModule "smartd" {
   # workflows/diagnose-disk-faults.
   environment.systemPackages = [ pkgs.smartmontools ];
 
+  # Arguments are pinned without `*`: a sudoers wildcard also matches spaces,
+  # which would admit write flags such as `-s off` or `-t long`. The sw/bin
+  # path is what sudo resolves a bare `smartctl` to; a store path only matches
+  # when invoked by that path.
+  security.sudo.extraRules = [
+    {
+      groups = [ "wheel" ];
+      commands =
+        lib.mapCartesianProduct
+          (
+            { flag, device }:
+            {
+              command = "/run/current-system/sw/bin/smartctl ${flag} ${device}";
+              options = [ "NOPASSWD" ];
+            }
+          )
+          {
+            flag = [
+              "-a"
+              "-x"
+            ];
+            device = [
+              "/dev/sd[a-z]"
+              "/dev/nvme[0-9]"
+            ];
+          };
+    }
+  ];
+
   services.smartd = {
     enable = true;
 

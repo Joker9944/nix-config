@@ -2,6 +2,10 @@
 
 An index of bundle changes, not a narrative — one line per change, in the form `CLAUDE.md` rule 3 sets.
 
+## 2026-12-07
+
+- Passwordless `sudo` for the playbook's read-only root commands — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
+
 ## 2026-12-02
 
 - Disk layout choices: over-provisioning, swapfile hibernate, no snapshots, TPM2 enrollment — [decisions/disk-layouts](/decisions/disk-layouts.md), [workflows/install-nixos](/workflows/install-nixos.md)

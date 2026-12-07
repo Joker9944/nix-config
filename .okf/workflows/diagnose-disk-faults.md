@@ -5,12 +5,14 @@ description: Tell a dying drive from a bad cable when ZFS faults a pool member �
 tags: [workflow, zfs, smart, sata, hardware]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-12-01T00:00:00Z
+  at: 2026-12-07T00:00:00Z
 ---
 
 # Trigger
 
 `zpool status` reports a `FAULTED` or `DEGRADED` member, or a host logs disk I/O errors. Only [mother](/hosts/nyx-cluster.md) runs ZFS.
+
+The `smartd` and `zfs` mixins let `wheel` run the root-only rungs without a password — `smartctl -a|-x` on `/dev/sd[a-z]` or `/dev/nvme[0-9]`, `zpool history`, `zpool events -v` — so the ladder can be worked non-interactively with `sudo -n`. Any other argument form still prompts. The rules name `/run/current-system/sw/bin/<cmd>`: sudo matches the `PATH`-resolved path, so a rule on the store path does not match a bare `smartctl`.
 
 Work the ladder in order. Each rung narrows drive-versus-link before anything is unplugged, and the cheap fix is at the bottom.
 
