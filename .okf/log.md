@@ -5,6 +5,8 @@ An index of bundle changes, not a narrative — one line per change, in the form
 ## 2026-12-07
 
 - Passwordless `sudo` for the playbook's read-only root commands — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
+- Post-fix link check covers every port, not just the repaired one — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
+- mother's BMC event log and sensors readable without a password, for the RAM side of a fault — [workflows/diagnose-disk-faults](/workflows/diagnose-disk-faults.md)
 
 ## 2026-12-02
 

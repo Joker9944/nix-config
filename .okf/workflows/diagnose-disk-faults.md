@@ -30,6 +30,8 @@ zpool status -v <pool>
 | `READ`/`WRITE` > 0, `CKSUM` 0 | the device left the bus. Suspect the link. |
 | `errors: No known data errors` | nothing was lost; this is an availability problem, not an integrity one. |
 
+To rule RAM in or out, EDAC's `ce_count` under `/sys/devices/system/edac/mc/` counts corrected errors, but only by csrow and channel. On mother, `sudo -n ipmitool sel elist` reads the BMC's event log, which names the DIMM slot. `sdr elist` shows the board's voltage and temperature sensors.
+
 # 2. Date the errors
 
 ```bash
@@ -83,7 +85,7 @@ cat /sys/class/ata_port/ata<N>/port_no
 
 # 6. Fix, then verify
 
-Reseat, or swap in a cable proven on a healthy port — errors that survive it rule the cable out. Then swap the two drives' board-end connectors: errors that follow the drive indict the drive's interface, errors that stay indict the port. `sata_spd_limit` is runtime state, so reboot and re-read `sata_spd` — back at full speed means the link is genuinely healthy. Then `zpool clear <pool>`, let the resilver finish, and scrub.
+Reseat, or swap in a cable proven on a healthy port — errors that survive it rule the cable out. Then swap the two drives' board-end connectors: errors that follow the drive indict the drive's interface, errors that stay indict the port. `sata_spd_limit` is runtime state, so reboot and re-read `sata_spd` on every port, since work in the chassis can unseat a neighbour's cable — back at full speed means the link is genuinely healthy. Then `zpool clear <pool>`, let the resilver finish, and scrub.
 
 # Gotchas
 
