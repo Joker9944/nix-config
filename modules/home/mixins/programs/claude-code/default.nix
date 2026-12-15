@@ -97,6 +97,11 @@ mkMixinModule "claude-code" {
         okf-skills = "${inputs.claude-okf-skills}";
       };
 
+      mcpServers.galaxus = {
+        type = "http";
+        url = "https://mcp.galaxus.ch/";
+      };
+
       lspServers = {
         nix = {
           command = lib.getExe pkgs.nil;
