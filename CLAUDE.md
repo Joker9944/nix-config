@@ -39,6 +39,10 @@ The one exception: if you find yourself repeatedly wanting to remind future-you 
 * **OKF validator**: `/okf:validate .okf --strict` — run before declaring bundle changes done.
 * **Bundle trimmer**: the `okf-trim` skill under `.claude/skills/` — an on-demand pass that enforces rules 2 and 3 across the whole bundle. Not part of routine write-back; invoke it when the bundle has drifted into excess detail.
 
+## How to build
+
+Check a change with `nh home build .` or `nh os build .`, not by running `nix build` on a configuration's attribute path. `nh` picks the configuration from the current user and host and prints a package diff. Switching is the user's call. Variants and remote hosts are covered in [`/workflows/rebuild.md`](.okf/workflows/rebuild.md).
+
 ## Standing rules
 
 * **Do not commit unless asked.** Same policy as everywhere else — you propose the change, the user decides when to land it.

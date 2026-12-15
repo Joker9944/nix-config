@@ -89,8 +89,27 @@ mkHyprlandModule {
         xdgDesktopPortalGtkPackage = pkgs.xdg-desktop-portal-gtk;
       };
 
+      programs.hyprtoolkit = {
+        enable = true;
+        # a library: its consumers carry it in their own closure
+        package = null;
+
+        settings =
+          let
+            inherit (config.mixins.desktopEnvironment.hyprland.style.border.corners) rounding;
+          in
+          lib.mapAttrs (_: lib.mkDefault) {
+            font_family = theme.fonts.interface.name;
+            font_family_monospace = theme.fonts.monospace.name;
+            icon_theme = config.schemes.icons.name;
+            rounding_large = rounding;
+            rounding_small = rounding / 2;
+          };
+      };
+
       schemes = {
         gtk.enable = true;
+        hyprtoolkit.enable = true;
 
         librewolf = {
           enable = true;

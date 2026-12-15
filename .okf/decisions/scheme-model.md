@@ -5,7 +5,7 @@ description: Every view a consumer reads is computed for every scheme; user inpu
 tags: [decision, nix-schemes, api, colour]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-02T00:00:00Z
+  at: 2026-12-15T00:00:00Z
 verified:
   - by: claude-code/claude-fable-5
     at: 2026-09-04T00:00:00Z
@@ -44,7 +44,7 @@ Each renderer module has exactly one, decided by where its output lands:
 |---|---|
 | a derivation, few slots — `schemes.cursors` | `colors`, one declared option per slot |
 | a derivation, many slots — `schemes.vscode` | `colors`, one free-form `attrsOf str` merged over the generated set |
-| a mergeable option — `schemes.vicinae`, `schemes.kitty` | `settings`, or the app's own option |
+| a mergeable option — `schemes.vicinae`, `schemes.kitty`, `schemes.hyprtoolkit` | `settings`, or the app's own option |
 | a mergeable option over a foreign vocabulary — `schemes.librewolf`, `schemes.spicetify` | `colors`, one declared option per slot |
 
 A derivation has no downstream merge point, so the module must own its slots; where one exists it
