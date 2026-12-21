@@ -5,8 +5,8 @@ description: Slot meanings and ANSI numbers for base00–base17, why base24 is a
 resource: https://github.com/tinted-theming/base24/blob/main/styling.md
 tags: [reference, colour, base16, base24, nix-schemes, theming]
 generated:
-  by: claude-code/claude-opus-5
-  at: 2026-12-15T00:00:00Z
+  by: claude-code/claude-opus-5-5
+  at: 2026-12-21T00:00:00Z
 sources:
   - id: base24-styling
     resource: https://raw.githubusercontent.com/tinted-theming/base24/refs/heads/main/styling.md
@@ -116,6 +116,7 @@ templates use the table above.
 | `apps/nix-schemes/lib/gtk/mkAccents.nix` | Nine GTK4 accents — `yellow = base0A`, `orange = base09` |
 | `apps/nix-schemes/lib/init/mkGtkThemeCss/` | Surfaces from `base00`/`base01`, text from `base05`, the semantic table above; each `*_fg_color` picks whichever of `base00` / `base05` scores higher on `color.contrastRatio` against its fill |
 | `apps/nix-schemes/modules/home/vicinae.nix` | Palette slots directly, extended slots included |
+| `apps/nix-schemes/modules/home/ghostty.nix` | The scheme's `ansi` for `palette = 0`–`15`, palette slots for the rest of the theme |
 | `apps/nix-schemes/modules/home/kitty.nix` | The scheme's `ansi` for `color0`–`color15`, palette slots for chrome |
 | `apps/nix-schemes/modules/home/hyprtoolkit.nix` | Palette slots for its colour keys; `accent_secondary` is `accent` rotated 180° |
 | `apps/nix-schemes/modules/home/vscode/` | tinted-vscode's `base24.mustache`,[^tinted-vscode] not the editor-role column — `base11` deepest chrome, `base10` above it, `base00` the editor, `base01` selection, `base02` at alpha for hover; `status` for diagnostics. That template's terminal block follows the out-of-date fork, so `colors.nix` reads `ansi` there |

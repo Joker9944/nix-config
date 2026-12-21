@@ -143,6 +143,7 @@
               scheme = import ./modules/global/scheme.nix self;
               cursors = import ./modules/global/cursors.nix self;
               icons = import ./modules/global/icons.nix self;
+              ghostty = import ./modules/home/ghostty.nix self;
               gtk = import ./modules/home/gtk.nix self;
               hyprtoolkit = import ./modules/home/hyprtoolkit.nix self;
               kitty = import ./modules/home/kitty.nix self;
