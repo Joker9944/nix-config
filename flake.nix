@@ -5,8 +5,7 @@
     # nixpkgs
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # HACK pinned to the parent of 9927f2e, which stops exporting the session env under uwsm; revert to main once https://github.com/hyprwm/Hyprland/issues/17071 lands
-    hyprland.url = "github:hyprwm/Hyprland/489b111974fc1ecf7f4cd84e7d995ce84804e11e"; # cSpell:ignore hyprwm
+    hyprland.url = "github:hyprwm/Hyprland"; # cSpell:ignore hyprwm
 
     # home manager
     home-manager = {
