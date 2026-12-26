@@ -7,11 +7,15 @@ DIM=$'\033[2m'
 GREEN=$'\033[32m'
 YELLOW=$'\033[33m'
 RED=$'\033[31m'
+BLUE=$'\033[34m'
 MAGENTA=$'\033[35m'
+CYAN=$'\033[36m'
 
 GLYPH_MODEL='󰚩'
 GLYPH_FIVE_HOUR='󰥔'
 GLYPH_SEVEN_DAY='󰸗'
+GLYPH_BRANCH=''
+GLYPH_WORKTREE='󰙅'
 
 BAR_WIDTH=10
 BAR_FULL='█'
@@ -119,15 +123,76 @@ rate_limit_segment() {
 	printf ' %s·%s%s' "$DIM" "$(format_until "$resets")" "$RESET"
 }
 
-line=''
-for segment in \
+dir=$(jq -r '.workspace.current_dir // .cwd // empty' <<<"$input")
+
+# Shortens every component but the last to its first character: ~/Workspace/nix-config → ~/W/nix-config.
+directory_segment() {
+	[[ -n $dir ]] || return 0
+	local path=$dir short='' part
+	[[ $path == "$HOME" || $path == "$HOME"/* ]] && path="~${path#"$HOME"}"
+	IFS=/ read -ra parts <<<"$path"
+	for part in "${parts[@]:0:${#parts[@]}-1}"; do
+		short+="${part:0:1}/"
+	done
+	short+=${parts[-1]}
+	printf '%s%s%s' "$BLUE" "$short" "$RESET"
+}
+
+# Without optional locks, so parallel sessions never contend for a worktree's index.lock.
+git_segment() {
+	[[ -n $dir ]] || return 0
+	local status git_dir common_dir
+	status=$(git -C "$dir" --no-optional-locks status --porcelain=v2 --branch 2>/dev/null) || return 0
+	{
+		read -r git_dir
+		read -r common_dir
+	} < <(git -C "$dir" rev-parse --path-format=absolute --git-dir --git-common-dir)
+
+	local line head='' oid='' ahead=0 behind=0 staged=0 modified=0 untracked=0 conflicted=0 xy
+	while IFS= read -r line; do
+		case $line in
+		'# branch.head '*) head=${line#'# branch.head '} ;;
+		'# branch.oid '*) oid=${line#'# branch.oid '} ;;
+		'# branch.ab '*) read -r _ _ ahead behind <<<"$line" ;;
+		[12]' '*)
+			xy=${line:2:2}
+			[[ ${xy:0:1} != . ]] && staged=$((staged + 1))
+			[[ ${xy:1:1} != . ]] && modified=$((modified + 1))
+			;;
+		'u '*) conflicted=$((conflicted + 1)) ;;
+		'? '*) untracked=$((untracked + 1)) ;;
+		esac
+	done <<<"$status"
+	ahead=${ahead#+}
+	behind=${behind#-}
+	[[ $head == '(detached)' ]] && head=${oid:0:7}
+
+	[[ $git_dir != "$common_dir" ]] && printf '%s%s%s ' "$CYAN" "$GLYPH_WORKTREE" "$RESET"
+	printf '%s%s %s%s' "$MAGENTA" "$GLYPH_BRANCH" "$head" "$RESET"
+	((ahead > 0)) && printf ' %s⇡%d%s' "$CYAN" "$ahead" "$RESET"
+	((behind > 0)) && printf ' %s⇣%d%s' "$CYAN" "$behind" "$RESET"
+	((conflicted > 0)) && printf ' %s!%d%s' "$RED" "$conflicted" "$RESET"
+	((staged > 0)) && printf ' %s+%d%s' "$GREEN" "$staged" "$RESET"
+	((modified > 0)) && printf ' %s~%d%s' "$YELLOW" "$modified" "$RESET"
+	((untracked > 0)) && printf ' %s?%d%s' "$DIM" "$untracked" "$RESET"
+	return 0
+}
+
+join_segments() {
+	local line='' segment
+	for segment in "$@"; do
+		[[ -n $segment ]] || continue
+		[[ -n $line ]] && line+='  '
+		line+=$segment
+	done
+	printf '%s\n' "$line"
+}
+
+join_segments \
 	"$(model_segment)" \
 	"$(context_segment)" \
 	"$(rate_limit_segment five_hour "$GLYPH_FIVE_HOUR" 5h)" \
-	"$(rate_limit_segment seven_day "$GLYPH_SEVEN_DAY" 7d)"; do
-	[[ -n $segment ]] || continue
-	[[ -n $line ]] && line+='  '
-	line+=$segment
-done
-
-printf '%s\n' "$line"
+	"$(rate_limit_segment seven_day "$GLYPH_SEVEN_DAY" 7d)"
+join_segments \
+	"$(directory_segment)" \
+	"$(git_segment)"

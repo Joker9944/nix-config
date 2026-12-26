@@ -43,6 +43,7 @@ These are options a model is likely to write from memory that **do not exist** i
 | `programs.fish.abbreviations` | `programs.fish.shellAbbrs` |
 | `services.gpg-agent.sshSupport` / `.enableSSHSupport` | `services.gpg-agent.enableSshSupport` |
 | `programs.fzf.fileWidgetCommand` / `.changeDirWidgetCommand` | `programs.fzf.fileWidget.command` / `.changeDirWidget.command` |
+| `programs.git.hooks` for a global hook | sets global `core.hooksPath`, which shadows every repo's `.git/hooks` (pre-commit); use `programs.git.settings.hook.<name>.{event,command}`, which runs alongside them |
 
 Consider this table non-exhaustive — the point is that the exact-name recall is unreliable. When in doubt, `hm-options list <namespace>` and `hm-options get <path>`.
 

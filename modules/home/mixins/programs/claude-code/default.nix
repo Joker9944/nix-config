@@ -13,6 +13,7 @@ let
     runtimeInputs = with pkgs; [
       jq
       coreutils
+      git
     ];
 
     text = builtins.readFile ./files/statusline.sh;
@@ -45,7 +46,6 @@ mkMixinModule "claude-code" {
       # an undeclared key persists, and dropping a declaration leaves the key in the file.
       mutableSettings = true;
       settings = {
-        model = "opus";
         effortLevel = "medium";
         tui = "fullscreen";
         skipAutoPermissionPrompt = true;

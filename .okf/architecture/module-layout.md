@@ -5,7 +5,7 @@ description: On-disk layout for any nix module in the repo — single file for t
 tags: [architecture, modules, convention]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-12-02T00:00:00Z
+  at: 2026-12-26T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -87,7 +87,7 @@ Cross-tree data flows one way: `mkHomeConfiguration` builds from the NixOS confi
 
 # Single file for trivial modules
 
-A module that fits comfortably in one small `.nix` file lives directly in its parent directory (e.g., `modules/nixos/mixins/services/maintenance.nix`, `modules/home/mixins/programs/direnv.nix`). Nothing to expand until a second file shows up.
+A module that fits comfortably in one small `.nix` file lives directly in its parent directory (e.g., `modules/nixos/mixins/services/maintenance.nix`, `modules/home/mixins/programs/zoxide.nix`). Nothing to expand until a second file shows up.
 
 # Folder with `default.nix` when more than one file
 

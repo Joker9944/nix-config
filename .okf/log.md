@@ -2,6 +2,10 @@
 
 An index of bundle changes, not a narrative — one line per change, in the form `CLAUDE.md` rule 3 sets.
 
+## 2026-12-26
+
+- `direnv` mixin is a folder; its example as a single-file module is now `zoxide.nix` — [architecture/module-layout](/architecture/module-layout.md)
+
 ## 2026-12-21
 
 - `schemes.ghostty` themes ghostty through `programs.ghostty.themes` — [decisions/scheme-model](/decisions/scheme-model.md), [reference/base24](/reference/base24.md)

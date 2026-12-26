@@ -39,6 +39,7 @@ _: {
       telegram.enable = true;
       vscodium.enable = true;
       wiremix.enable = true;
+      worktrunk.enable = true;
       wxmaxima.enable = true;
       xournalpp.enable = true;
       zap.enable = true;
