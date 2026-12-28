@@ -2,7 +2,7 @@ _:
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    kanidm_1_11
+    kanidm_1_12
     openldap
   ];
 
