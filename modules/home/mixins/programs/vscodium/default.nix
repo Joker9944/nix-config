@@ -33,20 +33,25 @@ mkMixinModule "vscodium" {
 
       inherit (vscodeExtensions) open-vsx-release;
 
-      # HACK open-vsx release 1.7.8 declares `engines.vscode = "^1.138.0"`, ahead of any
-      # released VS Code, so `forVSCodeVersion` drops the attribute entirely. Pin the last release
-      # this vscodium can actually load; drop this once upstream corrects the manifest.
-      intellij-idea-keybindings = pkgs-unstable.vscode-utils.buildVscodeMarketplaceExtension {
-        mktplcRef = {
-          publisher = "k--kato"; # cSpell:words k--kato
-          name = "intellij-idea-keybindings";
-          version = "1.7.7";
-        };
-        vsix = pkgs-unstable.fetchurl {
-          url = "https://open-vsx.org/api/k--kato/intellij-idea-keybindings/1.7.7/file/k--kato.intellij-idea-keybindings-1.7.7.vsix";
-          hash = "sha256-YJsL2vQWmpNfCzjpzHnlFDSqnmjaQVfRuRgOg5/Is+g=";
-        };
-      };
+      # `forVSCodeVersion` drops an extension whose latest release needs a newer VS Code than
+      # vscodium; this pins an older release and fails eval once a compatible one is back.
+      pinOpenVsx =
+        {
+          publisher,
+          name,
+          version,
+          hash,
+        }:
+        if lib.hasAttrByPath [ publisher name ] open-vsx-release then
+          throw "vscodium: pin ${publisher}.${name}@${version} is obsolete, use open-vsx-release.${publisher}.${name}"
+        else
+          pkgs-unstable.vscode-utils.buildVscodeMarketplaceExtension {
+            mktplcRef = { inherit publisher name version; };
+            vsix = pkgs-unstable.fetchurl {
+              url = "https://open-vsx.org/api/${publisher}/${name}/${version}/file/${publisher}.${name}-${version}.vsix";
+              inherit hash;
+            };
+          };
 
       commonProfiles = [
         {
@@ -69,7 +74,7 @@ mkMixinModule "vscodium" {
           };
 
           extensions = [
-            intellij-idea-keybindings
+            open-vsx-release.k--kato.intellij-idea-keybindings # cSpell:words k--kato
             open-vsx-release.editorconfig.editorconfig
             open-vsx-release.mkhl.direnv
           ];
@@ -268,7 +273,13 @@ mkMixinModule "vscodium" {
         k8s = mkProfile [
           {
             extensions = [
-              open-vsx-release.ms-kubernetes-tools.vscode-kubernetes-tools
+              # HACK 2.0.0 requires VS Code ^1.146.0, ahead of nixpkgs vscodium
+              (pinOpenVsx {
+                publisher = "ms-kubernetes-tools";
+                name = "vscode-kubernetes-tools";
+                version = "1.4.1";
+                hash = "sha256-ObbzkbppU94fmvi/7JS/AI7I+wsbC/3C/c8ARqv9nOY=";
+              })
               open-vsx-release.weaveworks.vscode-gitops-tools
               open-vsx-release.grafana.grafana-alloy
             ];
