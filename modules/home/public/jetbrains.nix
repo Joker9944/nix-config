@@ -76,7 +76,7 @@ _:
       ];
 
       stubsLookup = {
-        idea = {
+        intellij-idea = {
           name = "IntelliJIdea";
           short = "idea64";
         };
@@ -88,7 +88,13 @@ _:
       };
 
       determinePackage =
-        name: package: if lib.isDerivation package then package else pkgs.jetbrains.${name};
+        name: package:
+        if lib.isDerivation package then
+          package
+        else if lib.isDerivation pkgs.${name} then
+          pkgs.${name}
+        else
+          pkgs.jetbrains.${name};
     in
     {
       home.packages = lib.map (product: determinePackage product.name product.value.package) products;

@@ -1,7 +1,7 @@
 { mkMixinModule, ... }:
 mkMixinModule "jetbrains-idea" {
   programs = {
-    jetbrains.idea = {
+    jetbrains.intellij-idea = {
       enable = true;
 
       vmoptions = [

@@ -27,6 +27,7 @@ in
 
   mixins = {
     programs.lutris.enable = true;
+    programs.jetbrains-webstorm.enable = true;
 
     services.ollama.enable = true;
   };
