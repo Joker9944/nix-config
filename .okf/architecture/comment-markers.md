@@ -5,7 +5,7 @@ description: The four intent markers used in code comments — TODO, WORKAROUND,
 tags: [architecture, convention, comments, markers]
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-08-12T00:00:00Z
+  at: 2026-12-28T00:00:00Z
 verified:
   - by: claude-code/claude-opus-5
     at: 2026-08-16T00:00:00Z
@@ -23,6 +23,12 @@ verified:
 `WORKAROUND` and `HACK` have the same shape and differ only in intent: a `HACK` is debt you mean to
 repay, a `WORKAROUND` is a decision you mean to keep. Picking the wrong one misleads whoever greps
 next — and, for a `HACK`, quietly drops the expectation that anyone will ever revisit it.
+
+# Pins fail the build
+
+A pin of a package or extension version must fail evaluation once it is no longer needed, so the
+lock update that makes it removable goes red. Example: `pinOpenVsx` in the vscodium mixin throws as
+soon as `forVSCodeVersion` returns the pinned extension again.
 
 `UPGRADE` is the exception that takes a release rather than an id;
 [workflows/release-upgrade](/workflows/release-upgrade.md) owns its shape and the bump procedure.

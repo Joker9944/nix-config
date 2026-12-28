@@ -2,6 +2,10 @@
 
 An index of bundle changes, not a narrative — one line per change, in the form `CLAUDE.md` rule 3 sets.
 
+## 2026-12-28
+
+- Pins must fail the build once obsolete — [architecture/comment-markers](/architecture/comment-markers.md)
+
 ## 2026-12-26
 
 - `direnv` mixin is a folder; its example as a single-file module is now `zoxide.nix` — [architecture/module-layout](/architecture/module-layout.md)
